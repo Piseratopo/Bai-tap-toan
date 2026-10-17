@@ -18,4 +18,8 @@
 \contentsline {section}{\numberline {4.2}Phương trình đường thẳng trong không gian}{8}{section.4.2}%
 \contentsline {section}{\numberline {4.3}Công thức tính góc trong không gian}{8}{section.4.3}%
 \contentsline {section}{\numberline {4.4}Phương trình mặt cầu}{9}{section.4.4}%
-\contentsline {chapter}{\numberline {5}Bài tập bổ sung}{10}{chapter.5}%
+\contentsline {chapter}{\numberline {5}Nguyên hàm và tích phân}{10}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Nguyên hàm}{10}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Tích phân}{10}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Ứng dụng hình học của tích phân}{11}{section.5.3}%
+\contentsline {chapter}{\numberline {6}Bài tập bổ sung}{12}{chapter.6}%

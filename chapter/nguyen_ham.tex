@@ -1,0 +1,86 @@
+\chapter{Nguyên hàm và tích phân}
+
+\section{Nguyên hàm}
+\exercise Với mỗi phần, xác định xem $f(x)$ là nguyên hàm của $g(x)$, $g(x)$ là nguyên hàm của $f(x)$, hay không phải cả hai:
+\begin{multicols}{2}
+   \begin{enumerate}
+      \item $f(x) = \ln(x + \sqrt{1 + x^2})$, $g(x) = \frac{1}{\sqrt{1 + x^2}}$;
+      \item $f(x) = e^{\sin(x)}\cos(x)$, $g(x) = e^{\sin(x)}$;
+      \item $f(x) = \sin\left(\frac{1}{x}\right)^2$, $g(x) = -\frac{1}{x^2}\sin\left(\frac{2}{x}\right)$;
+      \item $f(x) = \frac{x - 1}{\sqrt{x^2- 2x + 2}}$, $g(x) = \sqrt{x^2- 2x + 2}$;
+      \item $f(x) = x^2 e^{\frac{1}{x}}$, $g(x) = (2x - 1) e^{\frac{1}{x}}$.
+   \end{enumerate}
+\end{multicols}
+
+\exercise Tính các nguyên hàm sau:
+\begin{multicols}{2}
+   \begin{enumerate}
+      \item $\int \left(x^{-3} - 2x^{-2} + 4x + 1\right)\mathrm{d}x$;
+      \item $\int \left(x^{\frac{3}{4}} + x^{-\frac{1}{2}} - 5\right)\mathrm{d}x$;
+      \item $\int \sqrt{x}\left(\sqrt{x} - 2x\right)(x + 1)\mathrm{d}x$;
+      \item $\int \left(\left(2x + 3x^{-2}\right)\left(x^2 - \frac{1}{x}\right) + 3x^{-3}\right)\mathrm{d}x$;
+      \item $\int (2\tan(x) + \cot(x))^2\mathrm{d}x$;
+      \item $\int \frac{1}{\sin(x)^2\cos(x)^2}\mathrm{d}x$;
+      \item $\int 3\sin(\frac{x}{2})^2\mathrm{d}x$.
+   \end{enumerate}
+\end{multicols}
+
+\section{Tích phân}
+\exercise Tính các tích phân sau:
+\begin{multicols}{2}
+   \begin{enumerate}
+      \item $\int_2^{4} \left(x + \frac{1}{x}\right)^2\mathrm{d}x$;
+      \item $\int_0^1 \left(e^{2x} + \frac{3}{x + 1}\right)\mathrm{d}x$;
+      \item $\int_{-2}^0 \left(x - e^{-x}\right)\mathrm{d}x$;
+      \item $\int_0^1 \left(\sqrt{e^x} - 1\right)\mathrm{d}x$;
+      \item $\int_0^\pi |\cos(x)|\mathrm{d}x$;
+      \item $\int_0^2 |1 - x|\mathrm{d}x$.
+      \item $\int_0^{16} \frac{1}{\sqrt{x + 9} - \sqrt{x}}\mathrm{d}x$;
+      \item $\int_0^1 \sqrt{1 - x^2}\mathrm{d}x$.
+   \end{enumerate}
+\end{multicols}
+
+\exercise Cho $f(x)$ là hàm số liên tục trên đoạn $[a; b]$, và $x = \varphi(t)$ là hàm số có đạo hàm liên tục trên đoạn $[\alpha; \beta]$ thỏa mãn $\varphi(\alpha) = a$, $\varphi(\beta) = b$ và tập giá trị của $\varphi(t)$ trên đoạn $[\alpha; \beta]$ nằm trong đoạn $[a; b]$. Chứng minh rằng
+\begin{equation*}
+   \int_a^b f(x)\mathrm{d}x = \int_\alpha^\beta f(\varphi(t))\varphi'(t)\mathrm{d}t.
+\end{equation*}
+
+Sử dụng kết quả này, tính các tích phân sau:
+\begin{multicols}{2}
+   \begin{enumerate}
+      \item $\int_1^2 x(1 - x)^3\mathrm{d}x$ (đặt $x = 1 - t$);
+      \item $\int_1^9 x \sqrt[3]{1-x}\mathrm{d}x$ (đặt $x = 1 - t^3$);
+      \item $\int_1^2 \frac{\sqrt{1 + x^2}}{x^4}\mathrm{d}x$ \Big(đặt $x = \frac{1}{t}$\Big);
+      \item $\int_0^\pi \frac{x \sin(x)}{1 + \cos(x)^2}\mathrm{d}x$ (đặt $x = \pi - t$).
+   \end{enumerate}
+\end{multicols}
+
+\exercise Cho hai hàm số $u(x)$ và $v(x)$ có đạo hàm liên tục trên đoạn $[a; b]$. Chứng minh rằng
+\begin{equation*}
+   \int_a^b u(x)v'(x)\mathrm{d}x = \big(u(x)v(x)\big)\big|_a^b - \int_a^b u'(x)v(x)\mathrm{d}x.
+\end{equation*}
+
+Sử dụng kết quả này, tính các tích phân sau:
+\begin{enumerate}
+   \item $\int_0^{\pi/2} x \cos(2x)\mathrm{d}x$ \Big(đặt $u(x) = x $ và $v(x) = \frac{1}{2}\sin(2x)$\Big);
+   \item $\int_0^{\ln(2)} x\cdot e^{-2x}\mathrm{d}x$ \Big(đặt $u(x) = x $ và $v(x) = -\frac{1}{2}e^{-2x}$\Big);
+   \item $\int_0^1 \ln(2x + 1)\mathrm{d}x$ (đặt $u(x) = \ln(2x + 1) $ và $v(x) = x$).
+\end{enumerate}
+
+\section{Ứng dụng hình học của tích phân}
+
+\exercise Tính diện tích hình phẳng dưới hạn bởi các đường
+\begin{center}
+   $y = \frac{10}{3}\cdot x - x^2$ và $y = \begin{cases} 
+   -x & \text{nếu } x \le 1 \\ 
+   x - 2 & \text{nếu } x > 1 
+   \end{cases}$.
+\end{center}
+
+\exercise Tính thể tích vật thể có đáy là một tam giác cho bởi $y = x$, $y = 0$, $x = 1$ và mỗi thiết diện vuông góc với trục $Ox$ là một hình vuông.
+
+\exercise Tính thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi $y = 2x - x^2$, $y = x$ quanh trục $Ox$.
+
+\exercise Khối chỏm cầu có bán kính $R$ và chiều cao $h$ (với $h \leq R$) được tạo ra khi quay hình phẳng giới hạn bởi cung tròn có phương trình $y = \sqrt{R^2 - x^2}$ quanh trục $Ox$ từ $x = 0$ đến $x = h$. Tính thể tích khối chỏm cầu này.
+
+

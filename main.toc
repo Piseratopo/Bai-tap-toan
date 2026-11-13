@@ -22,4 +22,7 @@
 \contentsline {section}{\numberline {5.1}Nguyên hàm}{10}{section.5.1}%
 \contentsline {section}{\numberline {5.2}Tích phân}{10}{section.5.2}%
 \contentsline {section}{\numberline {5.3}Ứng dụng hình học của tích phân}{11}{section.5.3}%
-\contentsline {chapter}{\numberline {6}Bài tập bổ sung}{12}{chapter.6}%
+\contentsline {chapter}{\numberline {6}Xác suất có điều kiện}{12}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Xác suất có điều kiện}{12}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Công thức xác suất toàn phần và công thức Bayes}{13}{section.6.2}%
+\contentsline {chapter}{\numberline {7}Bài tập bổ sung}{14}{chapter.7}%

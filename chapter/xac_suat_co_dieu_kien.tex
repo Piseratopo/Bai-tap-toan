@@ -1,0 +1,92 @@
+\chapter{Xác suất có điều kiện}
+
+\section{Xác suất có điều kiện}
+
+\exercise Một hộp chứa 5 quả cầu màu đỏ và 4 quả cầu màu xanh có kích thước và khối lượng như nhau. Lấy ngẫu nhiên lần lượt hai quả cầu (lấy không hoàn lại).
+\begin{enumerate}
+   \item Tính xác suất để lấy được quả cầu đỏ ở lần thứ nhất.
+   \item Giả sử ở lần thứ nhất đã lấy được quả cầu đỏ, tính xác suất để lấy được quả cầu xanh ở lần thứ hai.
+\end{enumerate}
+
+\exercise Cho hai biến cố $A$ và $B$ thỏa mãn $P(A) = \num{0.4}$, $P(A) = \num{0.5}$, $P(AB) = \num{0.2}$.
+\begin{enumerate}
+   \item Tính xác suất $P(A|B)$ và $P(B|A)$.
+   \item Hai biến cố $A$ và $B$ có độc lập không? Vì sao?
+\end{enumerate}  
+
+\exercise Một khảo sát trên 1.000 người tiêu dùng về việc chọn lựa hai kênh mua sắm: cửa hàng truyền thống ($A$) và nền tảng trực tuyến ($B$). Kết quả thống kê thu được bảng dữ liệu như sau:
+\begin{center}
+   \begin{tblr}{
+      hlines, vlines,
+      colspec = {
+         Q[l, m, font=\bfseries, 3cm]
+         Q[c, m, 3cm]
+         Q[c, m, 3cm]
+         Q[c, m]
+      },
+      row{1} = {font=\bfseries, c},
+   }
+      Kênh mua sắm
+         & Nền tảng\linebreak trực tuyến ($B$)
+         & Không mua\linebreak trực tuyến ($\overline{B}$)
+         & Tổng \\
+      Cửa hàng truyền thống ($A$) & $300$ & $200$ & $500$ \\
+      Không mua truyền thống ($\overline{A}$) & $400$ & $100$ & $500$ \\
+      Tổng & $700$ & $300$ & $1000$
+   \end{tblr}
+\end{center}
+
+Chọn ngẫu nhiên một người tiêu dùng trong nhóm khảo sát.
+\begin{enumerate}
+   \item Tính xác suất để người đó mua sắm trực tuyến, biết rằng người đó có mua sắm tại cửa hàng truyền thống.
+   \item Tính xác suất để người đó không mua sắm tại cửa hàng truyền thống, biết rằng người đó có mua sắm trực tuyến.
+\end{enumerate}
+
+\exercise Bạn Nam tham gia một trò chơi gồm hai vòng độc lập. Ở vòng 1, xác suất vượt qua thử thách là $\num{0.6}$. Nếu Nam vượt qua vòng 1 thì ở vòng 2, xác suất vượt qua của Nam là $\num{0.8}$. Nếu Nam thất bại ở vòng 1, do ảnh hưởng tâm lý nên xác suất vượt qua vòng 2 của Nam giảm xuống chỉ còn $\num{0.3}$.
+\begin{enumerate}
+   \item Tính xác suất để Nam vượt qua cả hai vòng chơi.
+   \item Biết rằng Nam đã vượt qua vòng 2, hãy tính xác suất để Nam cũng đã vượt qua vòng 1.
+\end{enumerate}
+
+\section{Công thức xác suất toàn phần và công thức Bayes}
+
+\exercise Nhà máy sản xuất linh kiện điện tử có hai xưởng sản xuất Xưởng I và Xưởng II. Xưởng I cung cấp $60\%$ tổng số linh kiện, Xưởng II cung cấp $40\%$ còn lại. Tỷ lệ linh kiện phế phẩm do Xưởng I và Xưởng II sản xuất lần lượt là $2\%$ và $5\%$.
+Sử dụng công thức xác suất toàn phần, tính xác suất lấy ra một linh kiện ngẫu nhiên từ kho là phế phẩm.
+
+\exercise Ở một vùng dân cư, tỷ lệ người mắc bệnh nền là $15\%$. Khi kiểm tra sức khỏe tổng quát, xác suất để một người có bệnh nền bị chỉ số xét nghiệm cao là $90\%$, còn xác suất một người không có bệnh nền nhưng bị chỉ số xét nghiệm cao (dương tính giả) là $5\%$.
+Chọn ngẫu nhiên một người trong vùng dân cư này. Tính xác suất để người đó có chỉ số xét nghiệm cao.
+
+\exercise Có hai hộp đựng các viên bi cùng kích thước và khối lượng:
+\begin{itemize}
+   \item Hộp 1 chứa 4 viên bi trắng và 6 viên bi đen;
+   \item Hộp 2 chứa 7 viên bi trắng và 3 viên bi đen.
+\end{itemize}
+Tung một con xúc xắc 6 mặt cân đối và đồng chất. Nếu xuất hiện mặt 6 chấm thì chọn Hộp 1; nếu xuất hiện các mặt còn lại thì chọn Hộp 2. Từ hộp đã chọn, rút ngẫu nhiên ra 1 viên bi.
+\begin{enumerate}
+   \item Tính xác suất để rút được viên bi màu trắng.
+   \item Giả sử rút được viên bi màu trắng, tính xác suất để viên bi đó được rút ra từ Hộp 1.
+\end{enumerate}
+
+\exercise Ê-mô-ri-ô có một bộ bài có 20 lá được chia làm hai màu (đỏ và đen), mỗi màu có 10 lá được đánh số từ 1 đến 10 như được minh họa ở hình \ref{fig:bo_bai_61}.
+
+\begin{figure}[H]
+   \centering
+   \begin{tikzpicture}
+      \foreach \i in {1,...,10} {
+         \pgfmathsetmacro{\xpos}{(\i - 1) * 1.25}
+         \drawcard{\xpos}{0}{cardred}{cardred}{\i}
+         }
+      \foreach \i in {1,...,10} {
+         \pgfmathsetmacro{\xpos}{(\i - 1) * 1.25}
+         \drawcard{\xpos}{-2}{cardblack}{cardblack}{\i}
+      }
+   \end{tikzpicture}
+   \caption{Bộ bài của bài \ref{ex:ex61}.}
+   \label{fig:bo_bai_61}
+\end{figure}
+\noindent Ê-mô-ri-ô thực hiện một quy trình như sau: Rút ngẫu nhiên từ bộ bài $5$ lá bài không hoàn lại tạo thành một tập hợp $K$. Sau đó,
+\begin{itemize}
+   \item nếu $K$ có ít nhất 3 lá bài đỏ, Ê-mô-ri-ô bỏ lại tập $K$ vào bộ bài rồi rút ngẫu nhiên 1 lá bài từ bộ bài 20 lá ban đầu;
+   \item ngược lại, nếu $K$ có không quá 2 lá bài đỏ, Ê-mô-ri-ô rút ngẫu nhiên 1 lá từ $K$.
+\end{itemize}
+Biết rằng sau khi thực hiện quy trình này, Ê-mô-ri-ô được một lá bài đỏ mang số chẵn. Tính xác suất để $K$ có đúng 2 lá bài màu đỏ.

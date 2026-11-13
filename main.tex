@@ -53,7 +53,7 @@
 
 % Cấu hình Đồ thị PGFPlots & TikZ
 \pgfplotsset{compat=1.18}
-\usetikzlibrary{arrows.meta, calc, decorations.pathmorphing, fadings, intersections, positioning, pgfplots.fillbetween, shadings, shapes.geometric}
+\usetikzlibrary{arrows.meta, calc, decorations.pathmorphing, fadings, intersections, positioning, pgfplots.fillbetween, shadows, shadings, shapes.geometric}
 
 \tikzset{
    snake it/.style={decorate, decoration=snake, very thin},
@@ -230,6 +230,22 @@
    \setlength{\parindent}{\recordparindent}
 }
 
+% Một số hình ảnh đặc biệt
+% Bài
+\definecolor{cardred}{RGB}{210, 35, 42}
+\definecolor{cardblack}{RGB}{30, 30, 35}
+\definecolor{cardbg}{RGB}{255, 255, 252}
+
+\newcommand{\drawcard}[5]{
+   \begin{scope}[shift={(#1,#2)}]
+      \draw[draw=#4!70, fill=white, rounded corners=4pt, drop shadow={shadow xshift=1.5pt, shadow yshift=-1.5pt, opacity=0.30}] 
+         (0,0) rectangle (1.1, 1.6);
+      \draw[draw=#4!40, fill=#4!12, rounded corners=2.5pt, line width=0.4pt] 
+         (0.08,0.08) rectangle (1.02, 1.52);
+      \node[text=#3, font=\bfseries\Large] at (0.55, 0.78) {#5};
+   \end{scope}
+}
+
 % ==========================================
 % 8. THIẾT KẾ TIÊU ĐỀ & MỤC LỤC (TITLES & TOC)
 % ==========================================
@@ -334,6 +350,7 @@
 \input{chapter/muc_do_phan_tan.tex}
 \input{chapter/phuong_trinh_khong_gian.tex}
 \input{chapter/nguyen_ham.tex}
+\input{chapter/xac_suat_co_dieu_kien.tex}
 \input{bai_tap_bo_sung.tex}
 
 \end{document}

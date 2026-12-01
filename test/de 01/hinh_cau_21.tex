@@ -1,0 +1,129 @@
+\begin{center}
+\tdplotsetmaincoords{65}{115}
+\begin{tikzpicture}[tdplot_main_coords, >=stealth, line join=round, line cap=round]
+    \pgfmathsetmacro{\L}{2.85}
+    % 8 đỉnh hình lập phương ABCD.A'B'C'D' (ABCD mặt trên, A'B'C'D' mặt đáy)
+    \coordinate (A') at (0, 0, 0);
+    \coordinate (B') at (\L, 0, 0);
+    \coordinate (C') at (\L, \L, 0);
+    \coordinate (D') at (0, \L, 0);
+    \coordinate (A)  at (0, 0, \L);
+    \coordinate (B)  at (\L, 0, \L);
+    \coordinate (C)  at (\L, \L, \L);
+    \coordinate (D)  at (0, \L, \L);
+
+    % --- 1. VŨNG MẬT ONG Ở GÓC C' ---
+    % Lớp mật ong vàng hổ phách loang trên mặt đáy và bám nhẹ lên góc tường tại C'
+    \filldraw[fill=orange!75!yellow, draw=orange!65!brown, line width=0.5pt]
+        (\L, \L-1.02, 0)
+        .. controls (\L-0.20, \L-1.08, 0) and (\L-0.38, \L-0.64, 0) .. (\L-0.58, \L-0.72, 0)
+        .. controls (\L-0.78, \L-0.80, 0) and (\L-0.90, \L-1.05, 0) .. (\L-1.02, \L, 0)
+        .. controls (\L-0.32, \L, 0.02) and (\L-0.08, \L, 0.16) .. (\L, \L, 0.24)
+        .. controls (\L, \L-0.08, 0.16) and (\L, \L-0.32, 0.02) .. (\L, \L-1.02, 0) -- cycle;
+    % Lớp mật sáng màu hơn bên trong tạo chiều sâu
+    \fill[yellow!72!orange]
+        (\L, \L-0.70, 0.01)
+        .. controls (\L-0.28, \L-0.8, 0.01) and (\L-0.5, \L-0.5, 0.01) .. (\L-0.70, \L, 0.01)
+        -- (\L, \L-0.15, 0.18) -- cycle;
+    % Giọt mật nhỏ vương gần vũng mật
+    \filldraw[fill=orange!75!yellow, draw=orange!65!brown, very thin]
+        (\L-0.40, \L-0.96, 0) .. controls (\L-0.34, \L-0.92, 0) and (\L-0.30, \L-0.98, 0) .. (\L-0.36, \L-1.04, 0)
+        .. controls (\L-0.42, \L-1.05, 0) and (\L-0.45, \L-0.99, 0) .. (\L-0.40, \L-0.96, 0) -- cycle;
+
+    % --- 2. CÁC CẠNH KHUẤT TẠI ĐỈNH A' ---
+    \draw[muted!85, thin, dashed] (A') -- (A) (A') -- (B') (A') -- (D');
+
+    % --- 3. HAI CÁI BẪY "THỦNG GÓC" TẠI B VÀ C ---
+    % Bẫy tại góc B (L, 0, L)
+    \coordinate (Bx)   at (\L-0.56, 0, \L);
+    \coordinate (By)   at (\L, 0.56, \L);
+    \coordinate (Bz)   at (\L, 0, \L-0.56);
+    \coordinate (Bxy1) at (\L-0.43, 0.15, \L);
+    \coordinate (Bxy2) at (\L-0.32, 0.35, \L);
+    \coordinate (Bxy3) at (\L-0.15, 0.44, \L);
+    \coordinate (Byz1) at (\L, 0.44, \L-0.16);
+    \coordinate (Byz2) at (\L, 0.34, \L-0.35);
+    \coordinate (Byz3) at (\L, 0.15, \L-0.44);
+    \coordinate (Bzx1) at (\L-0.16, 0, \L-0.43);
+    \coordinate (Bzx2) at (\L-0.35, 0, \L-0.33);
+    \coordinate (Bzx3) at (\L-0.44, 0, \L-0.15);
+    \coordinate (Bin)  at (\L-0.30, 0.18, \L-0.28);
+    \fill[black!85] (Bx) -- (Bxy1) -- (Bxy2) -- (Bxy3) -- (By) -- (Bin) -- cycle;
+    \fill[black!72] (By) -- (Byz1) -- (Byz2) -- (Byz3) -- (Bz) -- (Bin) -- cycle;
+    \fill[black!60] (Bz) -- (Bzx1) -- (Bzx2) -- (Bzx3) -- (Bx) -- (Bin) -- cycle;
+    \draw[black!92, very thin] (Bin) -- (Bx) (Bin) -- (By) (Bin) -- (Bz);
+    \draw[accent!65!black, semithick]
+        (Bx) -- (Bxy1) -- (Bxy2) -- (Bxy3) -- (By) -- (Byz1) -- (Byz2) -- (Byz3) -- (Bz)
+        -- (Bzx1) -- (Bzx2) -- (Bzx3) -- cycle;
+    \draw[muted!75, densely dotted, thin] (Bx) -- (B) (By) -- (B) (Bz) -- (B);
+
+    % Bẫy tại góc C (L, L, L)
+    \coordinate (Cx)   at (\L-0.60, \L, \L);
+    \coordinate (Cy)   at (\L, \L-0.60, \L);
+    \coordinate (Cz)   at (\L, \L, \L-0.60);
+    \coordinate (Cxy1) at (\L-0.16, \L-0.47, \L);
+    \coordinate (Cxy2) at (\L-0.35, \L-0.40, \L);
+    \coordinate (Cxy3) at (\L-0.47, \L-0.18, \L);
+    \coordinate (Cyz1) at (\L, \L-0.46, \L-0.18);
+    \coordinate (Cyz2) at (\L, \L-0.37, \L-0.39);
+    \coordinate (Cyz3) at (\L, \L-0.16, \L-0.47);
+    \coordinate (Czx1) at (\L-0.18, \L, \L-0.47);
+    \coordinate (Czx2) at (\L-0.39, \L, \L-0.37);
+    \coordinate (Czx3) at (\L-0.47, \L, \L-0.16);
+    \coordinate (Cin)  at (\L-0.42, \L-0.42, \L-0.42);
+    \fill[black!85] (Cy) -- (Cxy1) -- (Cxy2) -- (Cxy3) -- (Cx) -- (Cin) -- cycle;
+    \fill[black!72] (Cx) -- (Czx3) -- (Czx2) -- (Czx1) -- (Cz) -- (Cin) -- cycle;
+    \fill[black!60] (Cz) -- (Cyz3) -- (Cyz2) -- (Cyz1) -- (Cy) -- (Cin) -- cycle;
+    \draw[black!92, very thin] (Cin) -- (Cx) (Cin) -- (Cy) (Cin) -- (Cz);
+    \draw[accent!65!black, semithick]
+        (Cy) -- (Cxy1) -- (Cxy2) -- (Cxy3) -- (Cx) -- (Czx3) -- (Czx2) -- (Czx1) -- (Cz)
+        -- (Cyz3) -- (Cyz2) -- (Cyz1) -- cycle;
+    \draw[muted!75, densely dotted, thin] (Cx) -- (C) (Cy) -- (C) (Cz) -- (C);
+
+    % --- 4. CÁC CẠNH NHÌN THẤY CỦA HÌNH LẬP PHƯƠNG (dừng tại miệng hố bẫy) ---
+    \draw[primary, thick] (B') -- (C') -- (D');
+    \draw[primary, thick] (B') -- (Bz) (C') -- (Cz) (D') -- (D);
+    \draw[primary, thick] (A) -- (Bx) (By) -- (Cy) (D) -- (Cx) (A) -- (D);
+
+    % --- 5. CON BỌ TẠI ĐỈNH A ---
+    \coordinate (BugPos) at (0.25, 0.16, \L);
+    \begin{scope}[shift={(BugPos)}, tdplot_screen_coords, rotate=-164.5, scale=0.95]
+        % 6 chân có khớp gấp
+        \draw[black!88, line width=0.65pt]
+            ( 0.07,  0.11) -- ( 0.17,  0.16) -- ( 0.22,  0.24)
+            (-0.07,  0.11) -- (-0.17,  0.16) -- (-0.22,  0.24)
+            ( 0.10,  0.01) -- ( 0.21,  0.02) -- ( 0.26, -0.04)
+            (-0.10,  0.01) -- (-0.21,  0.02) -- (-0.26, -0.04)
+            ( 0.09, -0.09) -- ( 0.19, -0.15) -- ( 0.23, -0.25)
+            (-0.09, -0.09) -- (-0.19, -0.15) -- (-0.23, -0.25);
+        % 2 râu cong
+        \draw[black!88, line width=0.55pt]
+            ( 0.03, 0.20) .. controls ( 0.06, 0.27) .. ( 0.11, 0.30)
+            (-0.03, 0.20) .. controls (-0.06, 0.27) .. (-0.11, 0.30);
+        \fill[black!88] (0.11, 0.30) circle (0.4pt) (-0.11, 0.30) circle (0.4pt);
+        % Đầu và mảnh lưng ngực trước
+        \filldraw[black!90] (0, 0.17) ellipse (0.065 and 0.05);
+        \filldraw[black!92] (0, 0.10) ellipse (0.105 and 0.055);
+        \fill[white] (0.05, 0.11) circle (0.45pt) (-0.05, 0.11) circle (0.45pt);
+        % Đôi cánh cứng đỏ và vệt bóng
+        \filldraw[fill=red!82!black, draw=black!92, line width=0.55pt] (0, -0.04) ellipse (0.145 and 0.175);
+        \fill[red!45!white, opacity=0.55] (-0.06, -0.01) ellipse (0.035 and 0.09);
+        % Khe cánh giữa và chấm đen
+        \fill[black!92] (-0.03, 0.125) -- (0.03, 0.125) -- (0, 0.075) -- cycle;
+        \draw[black!92, line width=0.55pt] (0, 0.125) -- (0, -0.215);
+        \foreach \sx/\sy/\sr in {0.065/0.03/0.024, -0.065/0.03/0.024, 0.08/-0.06/0.026, -0.08/-0.06/0.026, 0.045/-0.145/0.020, -0.045/-0.145/0.020} {
+            \fill[black!92] (\sx, \sy) circle (\sr);
+        }
+    \end{scope}
+
+    % --- 6. ĐÁNH DẤU ĐỈNH VÀ NHÃN ---
+    \fill[primary] (A)  circle (1.3pt) node[above=2pt, black] {$A$};
+    \node[above left=1pt, black] at (B) {$B$};
+    \node[above=2pt, black]      at (C) {$C$};
+    \fill[primary] (D)  circle (1.3pt) node[above right, black] {$D$};
+    \fill[muted]   (A') circle (1.2pt) node[above left=1pt, black] {$A'$};
+    \fill[primary] (B') circle (1.3pt) node[below left, black] {$B'$};
+    \fill[orange!65!brown] (C') circle (1.3pt) node[below=2pt, black] {$C'$};
+    \fill[primary] (D') circle (1.3pt) node[below right, black] {$D'$};
+\end{tikzpicture}
+\end{center}

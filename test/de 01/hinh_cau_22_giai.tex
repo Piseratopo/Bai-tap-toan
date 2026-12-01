@@ -1,0 +1,81 @@
+\begin{center}
+\tdplotsetmaincoords{70}{120}
+\begin{tikzpicture}[tdplot_main_coords, >=stealth, line join=round, line cap=round, scale=0.38]
+    \pgfmathsetmacro{\R}{6}
+    \pgfmathsetmacro{\H}{12}
+    \pgfmathsetmacro{\th}{70}
+    \pgfmathsetmacro{\ph}{110}
+    \pgfmathsetmacro{\alp}{asin(\R/(\H*tan(\th)))}
+    \pgfmathsetmacro{\tR}{\ph + \alp}
+    \pgfmathsetmacro{\tL}{\ph + 180 - \alp}
+
+    % Nền đáy nón mờ
+    \fill[muted!8] (0,0,0) circle (\R);
+    \draw[primary, thick, dashed] ({\R*cos(\tR)}, {\R*sin(\tR)}, 0) arc (\tR:\tL:\R);
+    \draw[primary, thick] ({\R*cos(\tL)}, {\R*sin(\tL)}, 0) arc (\tL:{\tR+360}:\R);
+
+    % Khối lập phương cực đại: A chạm tâm đáy (zA = 0), cạnh a = 6(\sqrt{6} - \sqrt{3})
+    \pgfmathsetmacro{\a}{6*(sqrt(6)-sqrt(3))}
+    \pgfmathsetmacro{\rc}{\a*sqrt(2/3)}
+    \pgfmathsetmacro{\dz}{\a/sqrt(3)}
+    \pgfmathsetmacro{\zTwo}{2*\dz}
+    \pgfmathsetmacro{\psi}{\ph - 82}
+
+    \coordinate (O)  at (0, 0, 0);
+    \coordinate (S)  at (0, 0, \H);
+    \coordinate (A)  at (0, 0, 0);
+    \coordinate (H1) at (0, 0, \dz);
+    \coordinate (H2) at (0, 0, \zTwo);
+    \coordinate (G)  at (0, 0, {3*\dz});
+    \coordinate (P0) at ({\rc*cos(\psi)},     {\rc*sin(\psi)},     \dz);
+    \coordinate (P1) at ({\rc*cos(\psi+120)}, {\rc*sin(\psi+120)}, \dz);
+    \coordinate (P)  at ({\rc*cos(\psi+240)}, {\rc*sin(\psi+240)}, \dz);   % Đỉnh P đại diện bên trái
+    \coordinate (Q0) at ({\rc*cos(\psi+180)}, {\rc*sin(\psi+180)}, \zTwo);
+    \coordinate (Q1) at ({\rc*cos(\psi+300)}, {\rc*sin(\psi+300)}, \zTwo);
+    \coordinate (Q)  at ({\rc*cos(\psi+60)},  {\rc*sin(\psi+60)},  \zTwo); % Đỉnh Q đại diện bên phải
+
+    % Đường tròn thiết diện ngang tại cao độ z_2 (đi qua 3 đỉnh tầng trên chạm mặt nón)
+    \fill[accent!8, opacity=0.55] (0, 0, \zTwo) circle (\rc);
+    \draw[accent!75, thin, dashed] ({\rc*cos(\tR)}, {\rc*sin(\tR)}, \zTwo) arc (\tR:\tL:\rc);
+    \draw[accent!75, thin] ({\rc*cos(\tL)}, {\rc*sin(\tL)}, \zTwo) arc (\tL:{\tR+360}:\rc);
+
+    % Trục OS và đường chéo chính AG
+    \draw[muted!80, thin, dashed] (G) -- (S);
+    \draw[primary!85!black, semithick, dashed] (A) -- (G);
+    \draw[muted!80, thin, dashed] (O) -- ({\R*cos(\ph)}, {\R*sin(\ph)}, 0) node[midway, below, black] {$R$};
+
+    % Các cạnh còn thiếu của hai tam giác vuông APG (bên trái) và GQA (bên phải) + đường cao PH1, QH2
+    \draw[primary!85!black, semithick, dashed] (P) -- (G);
+    \draw[primary!85!black, semithick, dashed] (P) -- (H1) node[midway, below=0pt, black, font=\small] {$r_1$};
+    \draw[primary!85!black, semithick, dashed] (Q) -- (A);
+    \draw[primary!85!black, semithick, dashed] (Q) -- (H2) node[midway, above=0pt, black, font=\small] {$r_2$};
+
+    % Ký hiệu góc vuông tại H1 và H2
+    \draw[primary!85!black, very thin]
+        (0, 0, {\dz + 0.34}) -- ({0.34*cos(\psi+240)}, {0.34*sin(\psi+240)}, {\dz + 0.34})
+        -- ({0.34*cos(\psi+240)}, {0.34*sin(\psi+240)}, \dz);
+    \draw[primary!85!black, very thin]
+        (0, 0, {\zTwo - 0.34}) -- ({0.34*cos(\psi+60)}, {0.34*sin(\psi+60)}, {\zTwo - 0.34})
+        -- ({0.34*cos(\psi+60)}, {0.34*sin(\psi+60)}, \zTwo);
+
+    % Cạnh khuất của khối lập phương (giao tại Q0 phía sau)
+    \draw[accent!75, semithick, dashed] (Q0) -- (G) (Q0) -- (P1) (Q0) -- (P);
+    % Cạnh nhìn thấy của khối lập phương
+    \draw[accent, thick] (A) -- (P0) (A) -- (P1) (A) -- (P);
+    \draw[accent, thick] (G) -- (Q1) (G) -- (Q);
+    \draw[accent, thick] (P0) -- (Q1) -- (P) (P0) -- (Q) -- (P1);
+
+    % Hai đường sinh biên của khối nón
+    \draw[primary, thick] (S) -- ({\R*cos(\tR)}, {\R*sin(\tR)}, 0);
+    \draw[primary, thick] (S) -- ({\R*cos(\tL)}, {\R*sin(\tL)}, 0);
+
+    % Nhãn các điểm chính
+    \fill[primary]          (S)  circle (3.8pt) node[above=2pt, black] {$S$};
+    \fill[accent]           (A)  circle (3.8pt) node[below=2pt, black] {$A \equiv O$};
+    \fill[accent]           (G)  circle (3.5pt) node[above right=1pt, black] {$G$};
+    \fill[primary!85!black] (H1) circle (2.8pt) node[right=1pt, black, font=\small] {$H_1$};
+    \fill[primary!85!black] (H2) circle (2.8pt) node[left=1pt, black, font=\small] {$H_2$};
+    \fill[accent]           (P)  circle (3.6pt) node[left=2pt, black] {$P$};
+    \fill[accent]           (Q)  circle (3.6pt) node[right=2pt, black] {$Q$};
+\end{tikzpicture}
+\end{center}

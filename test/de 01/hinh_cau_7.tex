@@ -1,0 +1,33 @@
+\begin{center}
+\tdplotsetmaincoords{65}{115}
+\begin{tikzpicture}[tdplot_main_coords, >=stealth, line join=round, line cap=round]
+   \pgfmathsetmacro{\L}{2.1}
+   % Đặt D' ở góc khuất (0,0,0) để hai mặt ABB'A' và BCC'B' hướng ra phía trước
+   \coordinate (D') at (0, 0, 0);
+   \coordinate (A') at (\L, 0, 0);
+   \coordinate (B') at (\L, \L, 0);
+   \coordinate (C') at (0, \L, 0);
+   \coordinate (D)  at (0, 0, \L);
+   \coordinate (A)  at (\L, 0, \L);
+   \coordinate (B)  at (\L, \L, \L);
+   \coordinate (C)  at (0, \L, \L);
+   % Cạnh khuất
+   \draw[muted!85, thin, dashed] (D') -- (D) (D') -- (A') (D') -- (C');
+   % Cạnh nhìn thấy
+   \draw[primary, thick] (A') -- (B') -- (C');
+   \draw[primary, thick] (A') -- (A) (B') -- (B) (C') -- (C);
+   \draw[primary, thick] (A) -- (B) -- (C) -- (D) -- cycle;
+   % Hai vectơ AB' và B'C nằm trên hai mặt trước
+   \draw[accent, very thick, ->] (A) -- (B');
+   \draw[accent, very thick, ->] (B') -- (C);
+   % Đánh dấu đỉnh
+   \fill[primary] (A)  circle (1.2pt) node[above left=1pt, black] {$A$};
+   \fill[primary] (B)  circle (1.2pt) node[above=2pt, black] {$B$};
+   \fill[primary] (C)  circle (1.2pt) node[above right=1pt, black] {$C$};
+   \fill[primary] (D)  circle (1.2pt) node[above=1pt, black] {$D$};
+   \fill[primary] (A') circle (1.2pt) node[below left=1pt, black] {$A'$};
+   \fill[primary] (B') circle (1.2pt) node[below=2pt, black] {$B'$};
+   \fill[primary] (C') circle (1.2pt) node[below right=1pt, black] {$C'$};
+   \fill[muted]   (D') circle (1.1pt) node[above left=1pt, black] {$D'$};
+\end{tikzpicture}
+\end{center}

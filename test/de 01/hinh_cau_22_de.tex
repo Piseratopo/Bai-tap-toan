@@ -1,0 +1,57 @@
+\begin{center}
+\tdplotsetmaincoords{70}{120}
+\begin{tikzpicture}[tdplot_main_coords, >=stealth, line join=round, line cap=round, scale=0.36]
+    \pgfmathsetmacro{\R}{6}
+    \pgfmathsetmacro{\H}{12}
+    \pgfmathsetmacro{\th}{70}
+    \pgfmathsetmacro{\ph}{110}
+    % Góc tiếp xúc chính xác của đường sinh biên lên đường tròn đáy
+    \pgfmathsetmacro{\alp}{asin(\R/(\H*tan(\th)))}
+    \pgfmathsetmacro{\tR}{\ph + \alp}
+    \pgfmathsetmacro{\tL}{\ph + 180 - \alp}
+
+    % Nền đáy nón mờ
+    \fill[muted!8] (0,0,0) circle (\R);
+    % Cung sau (khuất) và cung trước (thấy) của đáy nón
+    \draw[primary, thick, dashed] ({\R*cos(\tR)}, {\R*sin(\tR)}, 0) arc (\tR:\tL:\R);
+    \draw[primary, thick] ({\R*cos(\tL)}, {\R*sin(\tL)}, 0) arc (\tL:{\tR+360}:\R);
+
+    % Trục SO và bán kính R
+    \coordinate (O) at (0, 0, 0);
+    \coordinate (S) at (0, 0, \H);
+    \coordinate (M) at ({\R*cos(\ph)}, {\R*sin(\ph)}, 0);
+    \draw[muted!80, thin, dashed] (O) -- (S);
+    \draw[muted!80, thin, dashed] (O) -- (M) node[midway, below, black] {$6\text{ cm}$};
+
+    % Khối lập phương bất kỳ bên trong nón (chưa ở vị trí cực đại), đường chéo chính dọc theo SO
+    \pgfmathsetmacro{\a}{3.0}
+    \pgfmathsetmacro{\zA}{1.8}
+    \pgfmathsetmacro{\rc}{\a*sqrt(2/3)}
+    \pgfmathsetmacro{\dz}{\a/sqrt(3)}
+    \pgfmathsetmacro{\psi}{\ph - 90}
+    \coordinate (A)  at (0, 0, \zA);
+    \coordinate (G)  at (0, 0, {\zA + 3*\dz});
+    \coordinate (P0) at ({\rc*cos(\psi)}, {\rc*sin(\psi)}, {\zA + \dz});
+    \coordinate (P1) at ({\rc*cos(\psi+120)}, {\rc*sin(\psi+120)}, {\zA + \dz});
+    \coordinate (P2) at ({\rc*cos(\psi+240)}, {\rc*sin(\psi+240)}, {\zA + \dz});
+    \coordinate (Q0) at ({\rc*cos(\psi+180)}, {\rc*sin(\psi+180)}, {\zA + 2*\dz});
+    \coordinate (Q1) at ({\rc*cos(\psi+300)}, {\rc*sin(\psi+300)}, {\zA + 2*\dz});
+    \coordinate (Q2) at ({\rc*cos(\psi+60)},  {\rc*sin(\psi+60)},  {\zA + 2*\dz});
+
+    % Cạnh khuất của khối lập phương (giao tại Q0 phía sau) và đường chéo chính
+    \draw[accent!75, semithick, dashed] (Q0) -- (G) (Q0) -- (P1) (Q0) -- (P2);
+    \draw[accent, thin, densely dotted] (A) -- (G);
+    % Cạnh nhìn thấy của khối lập phương
+    \draw[accent, thick] (A) -- (P0) (A) -- (P1) (A) -- (P2);
+    \draw[accent, thick] (G) -- (Q1) (G) -- (Q2);
+    \draw[accent, thick] (P0) -- (Q1) -- (P2) (P0) -- (Q2) -- (P1);
+
+    % Hai đường sinh biên của khối nón
+    \draw[primary, thick] (S) -- ({\R*cos(\tR)}, {\R*sin(\tR)}, 0);
+    \draw[primary, thick] (S) -- ({\R*cos(\tL)}, {\R*sin(\tL)}, 0);
+
+    % Nhãn đỉnh và chiều cao
+    \fill[primary] (S) circle (4pt) node[above=2pt, black] {$S$};
+    \fill[primary] (O) circle (3.5pt) node[below left=1pt, black] {$O$};
+\end{tikzpicture}
+\end{center}

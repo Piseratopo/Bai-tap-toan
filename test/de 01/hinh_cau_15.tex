@@ -1,0 +1,45 @@
+\begin{center}
+\tdplotsetmaincoords{76}{38}
+\begin{tikzpicture}[tdplot_main_coords, >=stealth, line join=round, line cap=round, scale=0.17]
+    % Mặt đất (Oxy)
+    \fill[muted!8] (0, 0, 0) -- (28, 0, 0) -- (28, 26, 0) -- (0, 26, 0) -- cycle;
+
+    % Hệ trục tọa độ Oxyz
+    \draw[black!75, ->] (0, 0, 0) -- (29, 0, 0) node[below left] {$x$};
+    \draw[black!75, ->] (0, 0, 0) -- (0, 27, 0) node[below right] {$y$};
+    \draw[black!75, ->] (0, 0, 0) -- (0, 0, 14) node[above] {$z$};
+    \fill[black!75] (0, 0, 0) circle (5pt) node[above left] {$O$};
+
+    % Tọa độ xuất phát (t = 0) và vị trí sau 4 giây (t = 4)
+    \coordinate (A)  at (1, 2, 3);
+    \coordinate (A4) at (9, 10, 7);
+    \coordinate (B)  at (25, 22, 3);
+    \coordinate (B4) at (17, 18, 11);
+
+    % Đường gióng vuông góc xuống mặt đất (Oxy)
+    \draw[muted!75, thin, dashed] (1, 2, 0) -- (A);
+    \draw[muted!75, thin, dashed] (9, 10, 0) -- (A4);
+    \draw[muted!75, thin, dashed] (25, 22, 0) -- (B);
+    \draw[muted!75, thin, dashed] (17, 18, 0) -- (B4);
+    \fill[muted!80] (1, 2, 0) circle (4pt) (9, 10, 0) circle (4pt) (25, 22, 0) circle (4pt) (17, 18, 0) circle (4pt);
+
+    % Quỹ đạo bay 0 <= t <= 4 và vectơ chỉ hướng
+    \draw[primary, thick, ->] (A) -- (A4) node[midway, above left=1pt] {$\vec{u}_1$};
+    \draw[accent, thick, ->]  (B) -- (B4) node[midway, above right=1pt] {$\vec{u}_2$};
+
+    % Điểm xuất phát A, B
+    \fill[primary] (A) circle (6pt) node[left=2pt, black] {$A$};
+    \fill[accent]  (B) circle (6pt) node[right=2pt, black] {$B$};
+
+    % Biểu tượng UAV nhỏ tại vị trí t = 4
+    \foreach \P/\col in {A4/primary, B4/accent} {
+        \begin{scope}[shift={(\P)}, tdplot_screen_coords, scale=5.0]
+            \draw[\col!70!black, line width=0.6pt] (-0.14,-0.10) -- (0.14,0.10) (-0.14,0.10) -- (0.14,-0.10);
+            \fill[\col!85!black] (0,0) circle (0.045);
+            \foreach \rx/\ry in {-0.14/-0.10, 0.14/0.10, -0.14/0.10, 0.14/-0.10} {
+                \draw[\col, thin, fill=white] (\rx,\ry) circle (0.055);
+            }
+        \end{scope}
+    }
+\end{tikzpicture}
+\end{center}

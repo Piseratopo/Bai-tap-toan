@@ -1,0 +1,41 @@
+\begin{center}
+\tdplotsetmaincoords{62}{60}
+\begin{tikzpicture}[tdplot_main_coords, >=stealth, line join=round, line cap=round]
+    % Nửa kích thước hình hộp chữ nhật theo đúng tỉ lệ thực (4\sqrt{5}, 8\sqrt{5}, \sqrt{41})
+    \pgfmathsetmacro{\xo}{0.145*4*sqrt(5)}
+    \pgfmathsetmacro{\yo}{0.145*8*sqrt(5)}
+    \pgfmathsetmacro{\zo}{0.145*sqrt(41)}
+    % 4 đỉnh của tứ diện gần đều ABCD
+    \coordinate (A) at (-\xo, -\yo, \zo);
+    \coordinate (B) at (\xo, -\yo, -\zo);
+    \coordinate (C) at (-\xo, \yo, -\zo);
+    \coordinate (D) at (\xo, \yo, \zo);
+    % 4 đỉnh còn lại của hình hộp chữ nhật ngoại tiếp
+    \coordinate (Q1) at (\xo, \yo, -\zo);
+    \coordinate (Q2) at (-\xo, -\yo, -\zo);
+    \coordinate (Q3) at (-\xo, \yo, \zo);
+    \coordinate (Q4) at (\xo, -\yo, \zo);
+    \coordinate (I) at (0, 0, 0);
+    % Cạnh khuất của hình hộp chữ nhật (giao tại đỉnh khuất C)
+    \draw[muted!70, thin, dashed] (C) -- (Q1) (C) -- (Q2) (C) -- (Q3);
+    % Các vectơ từ tâm I tới 4 đỉnh (nằm trong tứ diện)
+    \draw[accent, thin, dashed, ->] (I) -- (A);
+    \draw[accent, thin, dashed, ->] (I) -- (B);
+    \draw[accent, thin, dashed, ->] (I) -- (C);
+    \draw[accent, thin, dashed, ->] (I) -- (D);
+    % Cạnh khuất của tứ diện ABCD (bị mặt ABD che khuất)
+    \draw[primary, thick, dashed] (A) -- (C) (B) -- (C) (D) -- (C);
+    % Cạnh nhìn thấy của hình hộp chữ nhật
+    \draw[muted!80, thin] (A) -- (Q4) -- (D) -- (Q3) -- cycle;
+    \draw[muted!80, thin] (A) -- (Q2) -- (B) -- (Q4);
+    \draw[muted!80, thin] (B) -- (Q1) -- (D);
+    % Cạnh nhìn thấy của tứ diện ABCD
+    \draw[primary, thick] (A) -- (B) -- (D) -- cycle;
+    % Đánh dấu các điểm
+    \fill[primary] (A) circle (1.3pt) node[above left, black] {$A$};
+    \fill[primary] (B) circle (1.3pt) node[below, black] {$B$};
+    \fill[primary] (C) circle (1.3pt) node[right=2pt, black] {$C$};
+    \fill[primary] (D) circle (1.3pt) node[above right, black] {$D$};
+    \fill[accent] (I) circle (1.4pt) node[below=2pt, black] {$I$};
+\end{tikzpicture}
+\end{center}

@@ -1,0 +1,30 @@
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+    % Khung bảng
+    \draw (0,0) rectangle (9.9,2.6);
+    \draw (1.4,0) -- (1.4,2.6);
+    \draw (0,1.9) -- (9.9,1.9);
+    % Hàng x
+    \node at (0.7,2.25) {$x$};
+    \node at (1.9,2.25) {$-\infty$};
+    \node at (3.7,2.25) {$-1$};
+    \node at (5.6,2.25) {$1$};
+    \node at (7.5,2.25) {$3$};
+    \node at (9.3,2.25) {$+\infty$};
+    % Vạch kép tại x = 1
+    \draw[double, double distance=2pt] (5.6,0) -- (5.6,1.9);
+    % Hàng f(x)
+    \node at (0.7,0.95) {$f(x)$};
+    \node (A) at (1.9,0.28) {$-\infty$};
+    \node (B) at (3.7,0.85) {$2$};
+    \node (C) at (5.15,0.28) {$-\infty$};
+    \node (D) at (6.05,1.6) {$+\infty$};
+    \node (E) at (7.5,1) {$6$};
+    \node (F) at (9.3,1.6) {$+\infty$};
+    % Mũi tên biến thiên
+    \draw[->] (A) -- (B);
+    \draw[->] (B) -- (C);
+    \draw[->] (D) -- (E);
+    \draw[->] (E) -- (F);
+\end{tikzpicture}
+\end{center}

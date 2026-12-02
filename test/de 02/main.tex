@@ -284,11 +284,104 @@ S = 30(u_1 + u_2 + u_3 + \dots + u_{2026}).
 \end{tikzpicture}
 \end{center}
 
-\textbf{Câu 20.} Một mẫu số liệu ghép nhóm có cỡ mẫu $n = 40$ được chia thành $4$ nhóm liên tiếp là $[0; 10)$, $[10; 20)$, $[20; 30)$ và $[30; 40)$, trong đó tần số của mỗi nhóm đều là số nguyên dương. Biết rằng số trung bình của mẫu số liệu ghép nhóm là $\overline{x} = 21$. Tìm giá trị nhỏ nhất có thể của phương sai $s^2$ của mẫu số liệu ghép nhóm đó.
+\textbf{Câu 20.} Cho một khối chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $6\text{ cm}$ và chiều cao bằng $12\text{ cm}$. Người ta cắt từ khối chóp này một khối trụ có một đáy nằm trên mặt phẳng đáy $(ABCD)$ và đường tròn đáy còn lại tiếp xúc với tất cả bốn mặt bên của hình chóp. Tính thể tích lớn nhất của khối trụ đó theo đơn vị $\text{cm}^3$ (làm tròn kết quả đến hàng phần mười).
+\begin{center}
+\tdplotsetmaincoords{65}{115}
+\begin{tikzpicture}[tdplot_main_coords, >=stealth, line join=round, line cap=round]
+   \pgfmathsetmacro{\a}{1.05}
+   \pgfmathsetmacro{\H}{4.0}
+   \pgfmathsetmacro{\h}{1.35}
+   \pgfmathsetmacro{\k}{1 - \h/\H}
+   \pgfmathsetmacro{\r}{\a*\k}
+   % Các đỉnh của hình chóp tứ giác đều S.ABCD (D ở góc khuất phía sau)
+   \coordinate (A) at ( \a, -\a, 0);
+   \coordinate (B) at ( \a,  \a, 0);
+   \coordinate (C) at (-\a,  \a, 0);
+   \coordinate (D) at (-\a, -\a, 0);
+   \coordinate (S) at (0, 0, \H);
+   \coordinate (O) at (0, 0, 0);
+   % Thiết diện hình vuông A'B'C'D' tại mặt phẳng đáy trên khối trụ
+   \coordinate (A') at ( \k*\a, -\k*\a, \h);
+   \coordinate (B') at ( \k*\a,  \k*\a, \h);
+   \coordinate (C') at (-\k*\a,  \k*\a, \h);
+   \coordinate (D') at (-\k*\a, -\k*\a, \h);
+   % Hai điểm tiếp xúc đường sinh biên của khối trụ (góc azimuth phi = 115 và -65)
+   \coordinate (L0) at ({\r*cos(-65)}, {\r*sin(-65)}, 0);
+   \coordinate (L1) at ({\r*cos(-65)}, {\r*sin(-65)}, \h);
+   \coordinate (R0) at ({\r*cos(115)}, {\r*sin(115)}, 0);
+   \coordinate (R1) at ({\r*cos(115)}, {\r*sin(115)}, \h);
+   % Tô bóng mờ thân và đáy trên của khối trụ
+   \fill[accent!10]
+      (L1) -- (L0)
+      plot[variable=\t, domain=-65:115, samples=40, smooth] ({\r*cos(\t)}, {\r*sin(\t)}, 0)
+      -- (R1)
+      plot[variable=\t, domain=115:-65, samples=40, smooth] ({\r*cos(\t)}, {\r*sin(\t)}, \h)
+      -- cycle;
+   \fill[accent!16]
+      plot[variable=\t, domain=0:360, samples=60, smooth] ({\r*cos(\t)}, {\r*sin(\t)}, \h);
+   % Cạnh khuất và đường cao của hình chóp
+   \draw[muted!85, thin, dashed] (D) -- (A) (D) -- (C) (S) -- (D);
+   \draw[muted!70, thin, dashed] (S) -- (O);
+   % Thiết diện hình vuông chứa đường tròn đáy trên
+   \draw[muted!80, thin, dashed] (D') -- (A') (D') -- (C');
+   \draw[muted!85, thin] (A') -- (B') -- (C');
+   % Khối trụ: đáy dưới (nửa sau nét đứt, nửa trước nét liền), hai đường sinh biên, đáy trên
+   \draw[accent!75, thin, dashed]
+      plot[variable=\t, domain=115:295, samples=40, smooth] ({\r*cos(\t)}, {\r*sin(\t)}, 0);
+   \draw[accent, thick]
+      plot[variable=\t, domain=-65:115, samples=40, smooth] ({\r*cos(\t)}, {\r*sin(\t)}, 0);
+   \draw[accent, thick] (L0) -- (L1) (R0) -- (R1);
+   \draw[accent, thick]
+      plot[variable=\t, domain=0:360, samples=60, smooth] ({\r*cos(\t)}, {\r*sin(\t)}, \h);
+   % Cạnh nhìn thấy của hình chóp (vẽ sau để nổi rõ phía trước khối trụ)
+   \draw[primary, thick] (A) -- (B) -- (C);
+   \draw[primary, thick] (S) -- (A) (S) -- (B) (S) -- (C);
+   % Đánh dấu các đỉnh
+   \fill[primary] (S) circle (1.2pt) node[above=2pt, black] {$S$};
+   \fill[primary] (A) circle (1.2pt) node[below left=1pt, black] {$A$};
+   \fill[primary] (B) circle (1.2pt) node[below=2pt, black] {$B$};
+   \fill[primary] (C) circle (1.2pt) node[below right=1pt, black] {$C$};
+   \fill[muted]   (D) circle (1.1pt) node[above left=1pt, black] {$D$};
+   \fill[muted]   (O) circle (1.0pt) node[below=1pt, font=\scriptsize, black] {$O$};
+\end{tikzpicture}
+\end{center}
 
-\textbf{Câu 21.} Cho một đa giác đều gồm $12$ đỉnh. Chọn ngẫu nhiên $4$ đỉnh trong $12$ đỉnh của đa giác đều đó. Biết xác suất để $4$ đỉnh được chọn tạo thành một tứ giác không có cạnh nào là cạnh của đa giác đều là phân số tối giản $\dfrac{p}{q}$ (với $p, q \in \mathbb{N}^*$), hãy tính $p + q$.
+\textbf{Câu 21.} Chọn ngẫu nhiên một tập con $A$ gồm đúng $6$ phần tử của tập hợp $X = \{1; 2; 3; \dots; 18\}$. Biết xác suất để tổng tất cả các phần tử của tập hợp $A$ chia hết cho $6$ là phân số tối giản $\dfrac{p}{q}$ (với $p, q \in \mathbb{N}^*$), hãy tính giá trị của biểu thức $p + q$.
 
-\textbf{Câu 22.} Cho một khối chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $6\text{ cm}$ và chiều cao bằng $12\text{ cm}$. Người ta cắt từ khối chóp này một khối trụ có một đáy nằm trên mặt phẳng đáy $(ABCD)$ và đường tròn đáy còn lại tiếp xúc với tất cả bốn mặt bên của hình chóp. Tính thể tích lớn nhất của khối trụ đó theo đơn vị $\text{cm}^3$ (làm tròn kết quả đến hàng phần mười).
+\textbf{Câu 22.} Trên mặt phẳng tọa độ $Oxy$ (đơn vị trên mỗi trục là kilômét), hai nhà máy điện gió đặt tại $A(2; 0)$ và $B(0; 6)$ cần truyền tải điện năng đến hai trạm biến áp đặt tại $C(20; 18)$ và $D(18; 8)$. Để tiết kiệm chi phí xây dựng hành lang tuyến, kỹ sư thiết kế hệ thống truyền tải gồm hai trạm trung chuyển $M$ và $N$ (đặt tùy ý trên mặt phẳng) theo sơ đồ:
+\begin{itemize}
+   \item Hai tuyến cáp nhánh đơn $AM$ và $BM$ gom điện từ hai nhà máy $A, B$ về trạm gom $M$;
+   \item Một tuyến cáp trục chính công suất kép $MN$ truyền toàn bộ công suất từ $M$ đến trạm phân phối $N$;
+   \item Hai tuyến cáp nhánh đơn $NC$ và $ND$ cấp điện từ $N$ đến hai trạm biến áp $C, D$.
+\end{itemize}
+Nhờ dùng chung kết cấu trụ và hành lang tuyến, chi phí thi công mỗi kilômét tuyến nhánh đơn ($AM, BM, NC, ND$) là $5$ tỉ đồng, còn chi phí thi công mỗi kilômét tuyến trục chính công suất kép ($MN$) là $8$ tỉ đồng. Bỏ qua chi phí xây dựng hai trạm $M, N$, hãy tìm tổng chi phí thi công nhỏ nhất (đơn vị: tỉ đồng) của toàn bộ hệ thống đường dây (làm tròn đến hàng đơn vị).
+\begin{center}
+\begin{tikzpicture}[scale=0.31, >=stealth, line join=round, line cap=round]
+   % Hệ trục tọa độ Oxy
+   \draw[muted, thin, ->] (-1.5, 0) -- (22.5, 0) node[right, black] {$x$};
+   \draw[muted, thin, ->] (0, -1.5) -- (0, 20.2) node[above, black] {$y$};
+   \node[below left=1pt, font=\small] at (0, 0) {$O$};
+   % Các điểm A, B, C, D và hai trạm minh họa M, N
+   \coordinate (A) at (2, 0);
+   \coordinate (B) at (0, 6);
+   \coordinate (C) at (20, 18);
+   \coordinate (D) at (18, 8);
+   \coordinate (M) at (6.2, 5.2);
+   \coordinate (N) at (14.2, 10.2);
+   % Các tuyến nhánh đơn (5 tỉ/km)
+   \draw[primary, thick] (A) -- (M) (B) -- (M) (N) -- (D);
+   \draw[primary, thick] (N) -- (C) node[midway, sloped, above=1pt, font=\scriptsize, primary] {$5\text{ tỉ/km}$};
+   % Tuyến trục chính công suất kép (8 tỉ/km)
+   \draw[accent, very thick] (M) -- (N) node[midway, sloped, above=1pt, font=\scriptsize, accent] {$8\text{ tỉ/km}$};
+   % Đánh dấu các điểm
+   \fill[primary] (A) circle (4.5pt) node[below=2pt, font=\small, black] {$A(2; 0)$};
+   \fill[primary] (B) circle (4.5pt) node[left=2pt, font=\small, black] {$B(0; 6)$};
+   \fill[primary] (C) circle (4.5pt) node[above right=1pt, font=\small, black] {$C(20; 18)$};
+   \fill[primary] (D) circle (4.5pt) node[below right=1pt, font=\small, black] {$D(18; 8)$};
+   \fill[accent]  (M) circle (4.8pt) node[below=2pt, font=\small, black] {$M$};
+   \fill[accent]  (N) circle (4.8pt) node[above left=1pt, font=\small, black] {$N$};
+\end{tikzpicture}
+\end{center}
 
 \begin{center}
     \textbf{--- HẾT ---}
@@ -451,24 +544,161 @@ Quãng đường ngắn nhất chính là độ dài đoạn thẳng $AA'$:
 AA' = 2\cdot SA\cdot\sin(2\alpha) = 32\sin\alpha\cos\alpha = 32\cdot\frac{\sqrt{15}}{8}\cdot\frac{7}{8} = \frac{7\sqrt{15}}{2} \approx 13{,}6\text{ cm}.
 \]
 
-\textbf{Câu 20 -- Đáp số: $34$.} \\
-Gọi tần số $4$ nhóm là $m_1, m_2, m_3, m_4 \in \mathbb{N}^*$ ($\sum m_i = 40$) với giá trị đại diện $5, 15, 25, 35$. Đặt $y_i = \dfrac{x_i - 5}{10} \in \{0; 1; 2; 3\}$, khi đó $\overline{y} = \dfrac{21 - 5}{10} = 1{,}6 \Rightarrow m_2 + 2m_3 + 3m_4 = 64$ và $s^2 = 100\left(\dfrac{m_2 + 4m_3 + 9m_4}{40} - 1{,}6^2\right)$.
-Rút $m_2 = 64 - 2m_3 - 3m_4$ thay vào tổng tần số được $m_3 + 2m_4 = 24 + m_1$. Khi đó:
-\[
-m_2 + 4m_3 + 9m_4 = 64 + 2(m_3 + 2m_4) + 2m_4 = 112 + 2m_1 + 2m_4 \ge 112 + 2 + 2 = 116.
-\]
-Dấu bằng đạt khi $m_1 = 1,\; m_4 = 1,\; m_3 = 23,\; m_2 = 15$, suy ra $s^2_{\min} = 100\left(\dfrac{116}{40} - 2{,}56\right) = 34$.
-
-\textbf{Câu 21 -- Đáp số: $40$} \textit{(với $\frac{p}{q} = \frac{7}{33}$).} \\
-Đánh số $12$ đỉnh theo vòng tròn từ $1$ đến $12$. Số cách chọn $4$ đỉnh không có $2$ đỉnh nào kề nhau:
-\begin{itemize}
-    \item TH1: Chọn đỉnh $1$ (loại $2$ và $12$), cần chọn $3$ đỉnh trong $9$ đỉnh còn lại $\{3, \dots, 11\}$ không kề nhau: có $C_{9 - 3 + 1}^3 = C_7^3 = 35$ cách.
-    \item TH2: Không chọn đỉnh $1$, cần chọn $4$ đỉnh trong $11$ đỉnh $\{2, \dots, 12\}$ không kề nhau: có $C_{11 - 4 + 1}^4 = C_8^4 = 70$ cách.
-\end{itemize}
-Tổng số cách chọn thuận lợi là $35 + 70 = 105$, không gian mẫu $C_{12}^4 = 495$. Xác suất là $\dfrac{105}{495} = \dfrac{7}{33} \Rightarrow p + q = 40$.
-
-\textbf{Câu 22 -- Đáp số: $50{,}3$.} \\
+\textbf{Câu 20 -- Đáp số: $50{,}3$.} \\
 Gọi $x$ ($0 < x < 12$) là chiều cao và $r$ là bán kính đáy của khối trụ. Mặt phẳng chứa đáy trên của khối trụ cắt hình chóp theo thiết diện là hình vuông có cạnh $a(x) = 6\left(1 - \dfrac{x}{12}\right) = 6 - \dfrac{x}{2}$. Vì đường tròn đáy trên tiếp xúc với $4$ mặt bên nên nó nội tiếp hình vuông thiết diện, suy ra $r = \dfrac{a(x)}{2} = 3 - \dfrac{x}{4}$.
 Thể tích khối trụ là $V(x) = \pi r^2 x = \pi\left(3 - \dfrac{x}{4}\right)^2 x$. Ta có $V'(x) = \pi\left(3 - \dfrac{x}{4}\right)\left(3 - \dfrac{3x}{4}\right) = 0 \Leftrightarrow x = 4 \in (0; 12)$. Vậy $V_{\max} = V(4) = 16\pi \approx 50{,}3\text{ cm}^3$.
+
+\textbf{Câu 21 -- Đáp số: $1804$} \textit{(với $\dfrac{p}{q} = \dfrac{257}{1547}$).} \\
+Số phần tử của không gian mẫu là $n(\Omega) = C_{18}^{6} = 18564$. Ta cần đếm số tập con $A$ gồm $6$ phần tử của $X$ có tổng chia hết cho $6$, tức tổng đó vừa \textbf{chẵn} vừa \textbf{chia hết cho $3$}.
+
+Tập $X$ gồm $9$ số lẻ và $9$ số chẵn. Để tổng các phần tử của $A$ là số chẵn thì số các số lẻ trong $A$ phải là số chẵn ($0, 2, 4$ hoặc $6$). Do đó số tập con $6$ phần tử có tổng chẵn là:
+\[
+   N_{\text{chẵn}} = C_9^0 C_9^6 + C_9^2 C_9^4 + C_9^4 C_9^2 + C_9^6 C_9^0 = 2(1 \cdot 84 + 36 \cdot 126) = 9240.
+\]
+
+Chia tập $X$ thành $6$ nhóm theo thứ tự sau, mỗi nhóm gồm $3$ số \textit{cùng tính chẵn lẻ} và có tổng chia hết cho $3$:
+\begin{itemize}
+   \item Ba nhóm số lẻ: $L_1 = \{1; 3; 5\},\; L_2 = \{7; 9; 11\},\; L_3 = \{13; 15; 17\}$.
+   \item Ba nhóm số chẵn: $C_1 = \{2; 4; 6\},\; C_2 = \{8; 10; 12\},\; C_3 = \{14; 16; 18\}$.
+\end{itemize}
+Xét $9240$ tập con $A$ có tổng chẵn theo hai trường hợp:
+\begin{itemize}
+   \item \textbf{Trường hợp 1:} Ở mỗi nhóm trong $6$ nhóm trên, tập $A$ hoặc lấy cả $3$ số, hoặc không lấy số nào. Vì $A$ có $6$ phần tử nên $A$ gồm trọn vẹn đúng $2$ nhóm. Do tổng của $A$ chẵn nên hai nhóm này phải cùng là nhóm lẻ ($C_3^2 = 3$ cách chọn) hoặc cùng là nhóm chẵn ($C_3^2 = 3$ cách chọn), được đúng $6$ tập con. Vì mỗi nhóm có tổng chia hết cho $3$, cả $6$ tập con này đều có tổng chia hết cho $6$.
+   \item \textbf{Trường hợp 2:} Với $9240 - 6 = 9234$ tập con còn lại, luôn có ít nhất một nhóm mà tập $A$ chỉ lấy $1$ số hoặc $2$ số. Xét nhóm \textit{đầu tiên} (theo thứ tự $L_1, L_2, L_3, C_1, C_2, C_3$) có tính chất này, giả sử là $\{a;\; a + 2;\; a + 4\}$.
+
+   Giữ nguyên các số của $A$ ở $5$ nhóm còn lại, ta ghép $A$ vào một bộ gồm $3$ tập con bằng cách thay phần chọn trong nhóm $\{a;\; a + 2;\; a + 4\}$ lần lượt bởi:
+   \begin{itemize}
+      \item $a$, $a + 2$, $a + 4$ (nếu $A$ lấy $1$ số trong nhóm) --- ba số này có $3$ số dư khác nhau khi chia cho $3$;
+      \item $\{a;\; a + 2\}$, $\{a + 2;\; a + 4\}$, $\{a + 4;\; a\}$ (nếu $A$ lấy $2$ số trong nhóm) --- tổng của ba cặp là $2a + 2,\; 2a + 6,\; 2a + 4$, cũng có $3$ số dư khác nhau khi chia cho $3$.
+   \end{itemize}
+   Vì $a,\; a + 2,\; a + 4$ cùng tính chẵn lẻ nên cả $3$ tập con trong mỗi bộ đều có tổng chẵn, đồng thời tổng của chúng chia cho $3$ nhận đủ $3$ số dư $0, 1, 2$. Suy ra mỗi bộ có đúng $1$ tập con có tổng chia hết cho $3$, nên trong $9234$ tập con này có đúng $\dfrac{9234}{3} = 3078$ tập con thỏa mãn.
+\end{itemize}
+
+Tổng số tập con $6$ phần tử có tổng chia hết cho $6$ là $3078 + 6 = 3084$. Xác suất cần tìm là:
+\[
+   P = \frac{3084}{18564} = \frac{257}{1547} \implies p + q = 257 + 1547 = 1804.
+\]
+
+\textbf{Câu 22 -- Đáp số: $208$.} \\
+Tổng chi phí thi công (tỉ đồng) theo vị trí hai trạm $M, N$ là:
+\[
+   T(M, N) = 5(MA + MB) + 8MN + 5(NC + ND).
+\]
+
+\textbf{Cách 1 (Dựng điểm phụ và bất đẳng thức Ptoleme):} Ta dựng thêm hai điểm phụ $P, Q$ để quy hai tổng $5(MA + MB)$ và $5(NC + ND)$ về $8MP$ và $8NQ$ nhờ \textbf{bất đẳng thức Ptoleme} \textit{(với bốn điểm bất kì $X, Y, Z, T$ trong mặt phẳng, luôn có $XY\cdot ZT + XT\cdot YZ \ge XZ\cdot YT$, dấu bằng xảy ra khi và chỉ khi tứ giác $XYZT$ nội tiếp theo đúng thứ tự các đỉnh)}:
+\begin{itemize}
+   \item \textbf{Dựng điểm $P$:} Gọi $I(1; 3)$ là trung điểm của $AB$. Dựng tam giác $PAB$ cân tại $P$ (nằm về phía ngoài, tức phía dưới bên trái đoạn $AB$) có tỉ lệ các cạnh $PA : PB : AB = 5 : 5 : 8$. Khi đó $PI \perp AB$ và theo định lí Pythagore trong tam giác vuông $PIA$ ($IA = \dfrac{1}{2}AB$, $PA = \dfrac{5}{8}AB$) ta có $PI = \dfrac{3}{8}AB$.
+
+   Vì $\overrightarrow{AB} = (-2; 6)$, vectơ vuông góc với $\overrightarrow{AB}$ hướng về phía dưới bên trái và có cùng độ dài với $AB$ là $(-6; -2)$. Suy ra:
+   \[
+      \overrightarrow{IP} = \frac{3}{8}(-6; -2) = \left(-\frac{9}{4};\; -\frac{3}{4}\right) \implies P\left(-\frac{5}{4};\; \frac{9}{4}\right).
+   \]
+   \item \textbf{Dựng điểm $Q$:} Tương tự, gọi $J(19; 13)$ là trung điểm của $CD$. Dựng tam giác $QCD$ cân tại $Q$ (nằm về phía ngoài, tức bên phải đoạn $CD$) có tỉ lệ $QC : QD : CD = 5 : 5 : 8$, nên $QJ \perp CD$ và $QJ = \dfrac{3}{8}CD$.
+
+   Vì $\overrightarrow{DC} = (2; 10)$, vectơ vuông góc với $\overrightarrow{DC}$ hướng sang phải và có cùng độ dài với $CD$ là $(10; -2)$. Suy ra:
+   \[
+      \overrightarrow{JQ} = \frac{3}{8}(10; -2) = \left(\frac{15}{4};\; -\frac{3}{4}\right) \implies Q\left(\frac{91}{4};\; \frac{49}{4}\right).
+   \]
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=0.31, >=stealth, line join=round, line cap=round]
+   % Các điểm chính
+   \coordinate (A)  at (2, 0);
+   \coordinate (B)  at (0, 6);
+   \coordinate (I)  at (1, 3);
+   \coordinate (P)  at (-1.25, 2.25);
+   \coordinate (O1) at (1.875, 3.2917);
+   \coordinate (C)  at (20, 18);
+   \coordinate (D)  at (18, 8);
+   \coordinate (J)  at (19, 13);
+   \coordinate (Q)  at (22.75, 12.25);
+   \coordinate (O2) at (17.5417, 13.2917);
+   \coordinate (M)  at (4.8151, 4.7771);
+   \coordinate (N)  at (14.6139, 8.8600);
+   % Hai đường tròn ngoại tiếp tam giác PAB và QCD
+   \draw[muted!65, thin, dashed] (O1) circle (3.2940);
+   \draw[muted!65, thin, dashed] (O2) circle (5.3115);
+   % Hai tam giác cân dựng thêm PAB và QCD
+   \draw[muted, thin] (A) -- (B) -- (P) -- cycle;
+   \draw[muted, thin, dashed] (P) -- (I);
+   \draw[muted, thin] (C) -- (D) -- (Q) -- cycle;
+   \draw[muted, thin, dashed] (Q) -- (J);
+   % Đoạn thẳng PQ (phần PM và NQ nét đứt, phần trục chính MN nét liền nổi bật)
+   \draw[accent, thin, dashed] (P) -- (M) (N) -- (Q);
+   \draw[accent, very thick] (M) -- (N);
+   % Các tuyến nhánh đơn tối ưu
+   \draw[primary, thick] (A) -- (M) (B) -- (M) (N) -- (C) (N) -- (D);
+   % Đánh dấu các điểm
+   \fill[primary] (A) circle (4.5pt) node[below=2pt, font=\small, black] {$A$};
+   \fill[primary] (B) circle (4.5pt) node[above left=1pt, font=\small, black] {$B$};
+   \fill[primary] (C) circle (4.5pt) node[above=2pt, font=\small, black] {$C$};
+   \fill[primary] (D) circle (4.5pt) node[below=2pt, font=\small, black] {$D$};
+   \fill[muted]   (I) circle (3.6pt) node[below=1pt, font=\scriptsize, black] {$I$};
+   \fill[muted]   (J) circle (3.6pt) node[above left=1pt, font=\scriptsize, black] {$J$};
+   \fill[muted]   (P) circle (4.5pt) node[left=2pt, font=\small, black] {$P$};
+   \fill[muted]   (Q) circle (4.5pt) node[right=2pt, font=\small, black] {$Q$};
+   \fill[accent]  (M) circle (4.8pt) node[below right=1pt, font=\small, black] {$M$};
+   \fill[accent]  (N) circle (4.8pt) node[above left=1pt, font=\small, black] {$N$};
+\end{tikzpicture}
+\end{center}
+Áp dụng bất đẳng thức Ptoleme cho bốn điểm $A, M, B, P$ (với $PA = PB = \dfrac{5}{8}AB$) và bốn điểm $C, N, D, Q$ (với $QC = QD = \dfrac{5}{8}CD$):
+\[
+   MA\cdot PB + MB\cdot PA \ge MP\cdot AB \implies 5(MA + MB) \ge 8MP,
+\]
+\[
+   NC\cdot QD + ND\cdot QC \ge NQ\cdot CD \implies 5(NC + ND) \ge 8NQ.
+\]
+Kết hợp với bất đẳng thức đường gấp khúc $PM + MN + NQ \ge PQ$, ta được:
+\[
+   T(M, N) \ge 8(PM + MN + NQ) \ge 8PQ.
+\]
+Ta có $\overrightarrow{PQ} = \left(\dfrac{91}{4} - \left(-\dfrac{5}{4}\right);\; \dfrac{49}{4} - \dfrac{9}{4}\right) = (24;\; 10) \implies PQ = \sqrt{24^2 + 10^2} = 26$, suy ra $T(M, N) \ge 8\cdot 26 = 208$.
+
+\textbf{Kiểm tra dấu bằng:} Phương trình đường thẳng $PQ$ là $20x - 48y + 133 = 0$.
+\begin{itemize}
+   \item Thay tọa độ $A(2; 0)$ và $B(0; 6)$ vào vế trái được $173 > 0$ và $-155 < 0$, nên $A, B$ nằm khác phía đối với $PQ$. Do đó tia $PQ$ cắt cung $AB$ (không chứa $P$) của đường tròn ngoại tiếp $\triangle PAB$ tại điểm $M$ (làm cho tứ giác $AMBP$ nội tiếp đúng thứ tự).
+   \item Tương tự, thay $C(20; 18)$ và $D(18; 8)$ vào vế trái được $-331 < 0$ và $109 > 0$, nên $C, D$ nằm khác phía đối với $PQ$; tia $QP$ cắt cung $CD$ (không chứa $Q$) của đường tròn ngoại tiếp $\triangle QCD$ tại điểm $N$ (làm cho tứ giác $CNDQ$ nội tiếp đúng thứ tự).
+   \item Đường kính hai đường tròn ngoại tiếp $\triangle PAB$ và $\triangle QCD$ lần lượt là $2R_1 = \dfrac{25}{24}AB = \dfrac{25\sqrt{10}}{12} \approx 6{,}59$ và $2R_2 = \dfrac{25}{24}CD = \dfrac{25\sqrt{26}}{12} \approx 10{,}62$. Vì $PM + NQ \le 2R_1 + 2R_2 \approx 17{,}21 < 26 = PQ$, nên bốn điểm $P, M, N, Q$ nằm trên đoạn $PQ$ theo đúng thứ tự đó.
+\end{itemize}
+Như vậy dấu bằng hoàn toàn đạt được. Tổng chi phí thi công nhỏ nhất của hệ thống là $208$ tỉ đồng.
+
+\textbf{Cách 2 (Dùng bất đẳng thức tích vô hướng và vectơ đơn vị):} Ta chọn ba vectơ đơn vị $\vec{u}_1, \vec{u}_2, \vec{w}$ (tức $|\vec{u}_1| = |\vec{u}_2| = |\vec{w}| = 1$) thỏa mãn hệ thức $5\vec{u}_1 + 5\vec{u}_2 = 8\vec{w}$ nhằm khử vectơ $\overrightarrow{MN}$ khi đánh giá $T(M, N)$.
+
+Vì $|\vec{u}_1| = |\vec{u}_2| = 1$, hình bình hành tạo bởi $5\vec{u}_1$ và $5\vec{u}_2$ là hình thoi có đường chéo $8\vec{w}$, nên hai vectơ $\vec{u}_1, \vec{u}_2$ tạo với $\vec{w}$ cùng một góc nhọn $\theta$ thỏa mãn $2\cdot 5\cos\theta = 8 \Leftrightarrow \cos\theta = \dfrac{4}{5},\; \sin\theta = \dfrac{3}{5}$. Đặt $\vec{w} = (\cos\varphi;\; \sin\varphi)$ (với góc $\varphi$ sẽ chọn sau), quay $\vec{w}$ các góc $+\theta$ và $-\theta$ ta được:
+\[
+   \vec{u}_1 = \left(\frac{4}{5}\cos\varphi - \frac{3}{5}\sin\varphi;\; \frac{3}{5}\cos\varphi + \frac{4}{5}\sin\varphi\right), \qquad
+   \vec{u}_2 = \left(\frac{4}{5}\cos\varphi + \frac{3}{5}\sin\varphi;\; -\frac{3}{5}\cos\varphi + \frac{4}{5}\sin\varphi\right).
+\]
+Dễ kiểm tra $|\vec{u}_1| = |\vec{u}_2| = |\vec{w}| = 1$ và $5\vec{u}_1 + 5\vec{u}_2 = (8\cos\varphi;\; 8\sin\varphi) = 8\vec{w}$. Áp dụng bất đẳng thức tích vô hướng $|\vec{a}| = |\vec{a}|\cdot|\vec{e}| \ge \vec{a}\cdot\vec{e}$ (với $|\vec{e}| = 1$) cho từng đoạn dây:
+\[
+   \begin{cases}
+      MA \ge \overrightarrow{AM}\cdot\vec{u}_1,\quad NC \ge \overrightarrow{NC}\cdot\vec{u}_1, \\
+      MB \ge \overrightarrow{BM}\cdot\vec{u}_2,\quad ND \ge \overrightarrow{ND}\cdot\vec{u}_2, \\
+      MN \ge \overrightarrow{MN}\cdot\vec{w}.
+   \end{cases}
+\]
+Nhân các bất đẳng thức tương ứng với $5$ và $8$ rồi cộng vế theo vế, chú ý $\overrightarrow{AM} + \overrightarrow{NC} = \overrightarrow{AC} - \overrightarrow{MN}$ và $\overrightarrow{BM} + \overrightarrow{ND} = \overrightarrow{BD} - \overrightarrow{MN}$, ta khử hoàn toàn ẩn $M, N$:
+\begin{align*}
+   T(M, N)
+   &\ge 5\left(\overrightarrow{AC} - \overrightarrow{MN}\right)\cdot\vec{u}_1 + 5\left(\overrightarrow{BD} - \overrightarrow{MN}\right)\cdot\vec{u}_2 + 8\overrightarrow{MN}\cdot\vec{w} \\
+   &= 5\overrightarrow{AC}\cdot\vec{u}_1 + 5\overrightarrow{BD}\cdot\vec{u}_2 + \overrightarrow{MN}\cdot\underbrace{\left(8\vec{w} - 5\vec{u}_1 - 5\vec{u}_2\right)}_{\vec{0}} \\
+   &= 5\overrightarrow{AC}\cdot\vec{u}_1 + 5\overrightarrow{BD}\cdot\vec{u}_2.
+\end{align*}
+Thay $\overrightarrow{AC} = (18; 18)$ và $\overrightarrow{BD} = (18; 2)$:
+\begin{align*}
+   5\overrightarrow{AC}\cdot\vec{u}_1 &= 18(4\cos\varphi - 3\sin\varphi) + 18(3\cos\varphi + 4\sin\varphi) = 126\cos\varphi + 18\sin\varphi, \\
+   5\overrightarrow{BD}\cdot\vec{u}_2 &= 18(4\cos\varphi + 3\sin\varphi) + 2(-3\cos\varphi + 4\sin\varphi) = 66\cos\varphi + 62\sin\varphi.
+\end{align*}
+Cộng hai biểu thức, với mọi góc $\varphi$ và mọi cặp điểm $M, N$, ta có $T(M, N) \ge 192\cos\varphi + 80\sin\varphi$. Chọn $\varphi$ sao cho $\cos\varphi = \dfrac{192}{\sqrt{192^2 + 80^2}} = \dfrac{12}{13}$ và $\sin\varphi = \dfrac{80}{\sqrt{192^2 + 80^2}} = \dfrac{5}{13}$, ta nhận được:
+\[
+   T(M, N) \ge 192\cdot\frac{12}{13} + 80\cdot\frac{5}{13} = 208.
+\]
+\textbf{Kiểm tra dấu bằng:} Với $\vec{w} = \left(\dfrac{12}{13};\; \dfrac{5}{13}\right)$, ta có $\vec{u}_1 = \left(\dfrac{33}{65};\; \dfrac{56}{65}\right)$ và $\vec{u}_2 = \left(\dfrac{63}{65};\; -\dfrac{16}{65}\right)$. Dấu bằng xảy ra khi các vectơ $\overrightarrow{AM}, \overrightarrow{NC}$ cùng hướng với $\vec{u}_1$; $\overrightarrow{BM}, \overrightarrow{ND}$ cùng hướng với $\vec{u}_2$ và $\overrightarrow{MN}$ cùng hướng với $\vec{w}$:
+\begin{itemize}
+   \item Từ $\overrightarrow{AM} = s\vec{u}_1,\; \overrightarrow{BM} = t\vec{u}_2 \Rightarrow s\vec{u}_1 - t\vec{u}_2 = \overrightarrow{AB} = (-2; 6)$, giải hệ được $s = \dfrac{865}{156} > 0$, $t = \dfrac{775}{156} > 0$, xác định $M\left(\dfrac{3255}{676};\; \dfrac{2422}{507}\right)$.
+   \item Từ $\overrightarrow{NC} = p\vec{u}_1,\; \overrightarrow{ND} = q\vec{u}_2 \Rightarrow -p\vec{u}_1 + q\vec{u}_2 = \overrightarrow{CD} = (-2; -10)$, giải hệ được $p = \dfrac{1655}{156} > 0$, $q = \dfrac{545}{156} > 0$, xác định $N\left(\dfrac{9879}{676};\; \dfrac{4492}{507}\right)$.
+   \item Khi đó $\overrightarrow{MN} = \left(\dfrac{1656}{169};\; \dfrac{690}{169}\right) = \dfrac{138}{13}\vec{w}$ (cùng hướng với $\vec{w}$ do $\dfrac{138}{13} > 0$).
+\end{itemize}
+Vậy tổng chi phí thi công nhỏ nhất là $208$ tỉ đồng.
 
 \end{document}

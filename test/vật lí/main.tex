@@ -1,0 +1,248 @@
+\documentclass[a4paper]{article}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, vietnamese]{babel}
+\setmainfont{Times New Roman}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{xcolor}
+\usepackage{tikz-3dplot}
+\usepackage{hyperref}
+\definecolor{primary}{RGB}{6, 117, 202}
+\definecolor{accent}{RGB}{160, 45, 45}
+\definecolor{muted}{RGB}{90, 95, 105}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+
+\begin{center}
+   {\Large \bfseries \color{primary} ĐỀ THI MẪU KIỂM TRA CUỐI KÌ -- VẬT LÝ ĐẠI CƯƠNG II (PH1121)} \\[6pt]
+   {\bfseries \color{muted} Đề số 01 -- Thời gian làm bài: 60 phút}
+\end{center}
+
+\vspace{2pt}
+\noindent\textit{\color{muted} Cho biết các hằng số vật lý: $k = \dfrac{1}{4\pi\varepsilon_0} = 9\cdot 10^9\text{ N}\cdot\text{m}^2/\text{C}^2$, $\varepsilon_0 = 8{,}85\cdot 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2)$, $\mu_0 = 4\pi\cdot 10^{-7}\text{ H/m}$.}
+
+% ==================== PHẦN TRẮC NGHIỆM ====================
+\section*{\color{primary} PHẦN TRẮC NGHIỆM}
+\textit{Trả lời từ câu 1 đến câu 15. Ở mỗi câu, chỉ chọn một đáp án đúng nhất trong các đáp án A, B, C, D.}
+
+\textbf{Câu 1.} Một vòng dây mảnh hình tròn bán kính $R$ tích điện đều với tổng điện tích $q > 0$ đặt trong chân không. Độ lớn cường độ điện trường tại điểm $M$ nằm trên trục của vòng dây, cách tâm $O$ của vòng dây một đoạn $h = \dfrac{R}{\sqrt{2}}$, bằng
+\begin{center}
+\begin{tikzpicture}[>=stealth, line join=round, line cap=round]
+   % Trục vòng dây
+   \draw[muted, thin, ->] (-1.0, 0) -- (4.4, 0);
+   % Vòng dây tích điện
+   \draw[primary, very thick] (0, 0) ellipse (0.42cm and 1.25cm);
+   % Đường bán kính và đoạn nối tới M
+   \draw[muted, dashed] (0, 0) -- (0, 1.25) node[midway, left=1pt, black] {$R$};
+   \draw[muted, dashed] (0, 1.25) -- (2.5, 0);
+   % Đoạn khoảng cách h
+   \draw[muted, <->] (0, -0.35) -- (2.5, -0.35) node[midway, below=1pt, black] {$h$};
+   % Vectơ cường độ điện trường E
+   \draw[accent, very thick, ->] (2.5, 0) -- (3.9, 0) node[above=2pt, black] {$\vec{E}$};
+   % Đánh dấu các điểm
+   \fill[primary] (0, 0) circle (1.3pt) node[below left=1pt, black] {$O$};
+   \fill[accent]  (2.5, 0) circle (1.4pt) node[above=2pt, black] {$M$};
+   \node[primary] at (-0.65, 1.05) {$q > 0$};
+\end{tikzpicture}
+\end{center}
+\textbf{A.} $\dfrac{q}{4\sqrt{3}\pi\varepsilon_0 R^2}$. \hfill
+\textbf{B.} $\dfrac{q}{3\sqrt{3}\pi\varepsilon_0 R^2}$. \hfill
+\textbf{C.} $\dfrac{q}{6\sqrt{3}\pi\varepsilon_0 R^2}$. \hfill
+\textbf{D.} $\dfrac{q}{2\sqrt{3}\pi\varepsilon_0 R^2}$.
+
+\textbf{Câu 2.} Một quả cầu đặc bán kính $R$ tích điện đều theo thể tích với mật độ điện khối $\rho > 0$ đặt trong chân không. Tỉ số độ lớn cường độ điện trường $\dfrac{E_1}{E_2}$ tại điểm $M$ cách tâm quả cầu một đoạn $r_1 = \dfrac{R}{2}$ và tại điểm $N$ cách tâm quả cầu một đoạn $r_2 = 2R$ bằng\\
+\textbf{A.} $\dfrac{1}{4}$. \hfill \textbf{B.} $\dfrac{1}{2}$. \hfill \textbf{C.} $1$. \hfill \textbf{D.} $2$.
+
+\textbf{Câu 3.} Trong một miền không gian có điện trường tĩnh với biểu thức điện thế $V(x, y, z) = 3x^2 - 4xy + 4z$ (trong đó $x, y, z$ tính bằng $\text{m}$, $V$ tính bằng $\text{V}$). Độ lớn cường độ điện trường tại điểm $M(1; 2; 3)$ bằng\\
+\textbf{A.} $6\text{ V/m}$. \hfill \textbf{B.} $4\text{ V/m}$. \hfill \textbf{C.} $8\text{ V/m}$. \hfill \textbf{D.} $10\text{ V/m}$.
+
+\textbf{Câu 4.} Một dây dẫn thẳng dài vô hạn tích điện đều với mật độ điện dài $\lambda = 2\cdot 10^{-7}\text{ C/m}$ đặt trong chân không. Công của lực điện trường khi di chuyển điện tích điểm $q = 5\cdot 10^{-8}\text{ C}$ từ điểm $M$ cách dây một đoạn $r_1 = 2\text{ cm}$ đến điểm $N$ cách dây một đoạn $r_2 = 2e\text{ cm}$ (với $e \approx 2{,}718$ là cơ số logarit tự nhiên) bằng\\
+\textbf{A.} $0{,}09\text{ mJ}$. \hfill \textbf{B.} $0{,}18\text{ mJ}$. \hfill \textbf{C.} $0{,}36\text{ mJ}$. \hfill \textbf{D.} $-0{,}18\text{ mJ}$.
+
+\textbf{Câu 5.} Một tụ điện cầu gồm hai mặt cầu dẫn điện đồng tâm đặt trong chân không, có bán kính lần lượt là $R_1 = 2\text{ cm}$ và $R_2 = 6\text{ cm}$. Khi tích điện cho tụ điện đến hiệu điện thế $U = 300\text{ V}$, điện tích của tụ điện có độ lớn bằng\\
+\textbf{A.} $0{,}5\text{ nC}$. \hfill \textbf{B.} $1{,}5\text{ nC}$. \hfill \textbf{C.} $1{,}0\text{ nC}$. \hfill \textbf{D.} $3{,}0\text{ nC}$.
+
+\textbf{Câu 6.} Một tụ điện phẳng có khoảng cách giữa hai bản là $d$, ở giữa là không khí (coi như chân không). Nối tụ điện vào nguồn điện không đổi có hiệu điện thế $U$ rồi ngắt nguồn. Sau đó, kéo hai bản tụ điện ra xa nhau đến khoảng cách $2d$. So với lúc trước khi kéo, năng lượng điện trường của tụ điện sẽ\\
+\textbf{A.} tăng $2$ lần. \hfill \textbf{B.} giảm $2$ lần. \hfill \textbf{C.} tăng $4$ lần. \hfill \textbf{D.} không đổi.
+
+\textbf{Câu 7.} Một dây dẫn đặt trong chân không gồm hai đoạn thẳng rất dài song song nhau được uốn nối bằng một nửa đường tròn bán kính $R$ có tâm $O$, mang dòng điện không đổi cường độ $I$ như hình vẽ. Cảm ứng từ tại tâm $O$ có độ lớn bằng
+\begin{center}
+\begin{tikzpicture}[>=stealth, line join=round, line cap=round]
+   % Dây dẫn: nửa đường tròn bên trái và hai tia thẳng song song sang phải
+   \draw[primary, very thick] (3.0, 1.05) -- (0, 1.05) arc (90:270:1.05) -- (3.0, -1.05);
+   % Mũi tên chỉ chiều dòng điện I
+   \draw[accent, very thick, ->] (2.0, 1.05) -- (1.4, 1.05) node[above=2pt, black] {$I$};
+   \draw[accent, very thick, ->] (1.4, -1.05) -- (2.0, -1.05) node[below=2pt, black] {$I$};
+   % Bán kính R và tâm O
+   \draw[muted, dashed] (0, 0) -- (135:1.05) node[midway, above right=-1pt, black] {$R$};
+   \fill[accent] (0, 0) circle (1.4pt) node[right=3pt, black] {$O$};
+\end{tikzpicture}
+\end{center}
+\textbf{A.} $\dfrac{\mu_0 I}{4\pi R}(\pi + 1)$. \hfill
+\textbf{B.} $\dfrac{\mu_0 I}{4\pi R}(\pi + 2)$. \hfill
+\textbf{C.} $\dfrac{\mu_0 I}{2\pi R}(\pi + 2)$. \hfill
+\textbf{D.} $\dfrac{\mu_0 I}{4R}$.
+
+\textbf{Câu 8.} Một dây dẫn hình trụ đặc rất dài bán kính $R = 4\text{ cm}$ đặt trong chân không có dòng điện không đổi cường độ $I = 20\text{ A}$ chạy qua, phân bố đều trên tiết diện ngang của dây. Cảm ứng từ tại một điểm nằm bên trong dây dẫn, cách trục dây một đoạn $r = 2\text{ cm}$, có độ lớn bằng\\
+\textbf{A.} $25\ \mu\text{T}$. \hfill \textbf{B.} $100\ \mu\text{T}$. \hfill \textbf{C.} $200\ \mu\text{T}$. \hfill \textbf{D.} $50\ \mu\text{T}$.
+
+\textbf{Câu 9.} Một khung dây dẫn phẳng hình chữ nhật diện tích $S = 200\text{ cm}^2$ gồm $N = 50$ vòng dây mang dòng điện không đổi cường độ $I = 2\text{ A}$, đặt trong từ trường đều có cảm ứng từ $B = 0{,}4\text{ T}$. Ban đầu mặt phẳng khung dây song song với các đường sức từ. Công của lực từ làm khung dây tự quay đến vị trí cân bằng bền (mặt phẳng khung vuông góc với các đường sức từ) bằng\\
+\textbf{A.} $0{,}8\text{ J}$. \hfill \textbf{B.} $0{,}4\text{ J}$. \hfill \textbf{C.} $1{,}6\text{ J}$. \hfill \textbf{D.} $0{,}08\text{ J}$.
+
+\textbf{Câu 10.} Một hạt mang điện tích $q > 0$, khối lượng $m$, bay vào vùng từ trường đều có cảm ứng từ $\vec{B}$ với vận tốc $\vec{v}$ hợp với vectơ $\vec{B}$ một góc $\alpha$ ($0 < \alpha < 90^\circ$). Quỹ đạo của hạt là một đường đinh ốc có bước xoắn $h$ (khoảng cách dịch chuyển dọc theo đường sức từ sau một chu kì quay) bằng\\
+\textbf{A.} $\dfrac{2\pi m v \sin\alpha}{qB}$. \hfill
+\textbf{B.} $\dfrac{\pi m v \cos\alpha}{qB}$. \hfill
+\textbf{C.} $\dfrac{2\pi m v \cos\alpha}{qB}$. \hfill
+\textbf{D.} $\dfrac{m v \sin\alpha}{qB}$.
+
+\textbf{Câu 11.} Một dây dẫn đồng chất có điện trở suất $\rho = 1{,}7\cdot 10^{-8}\ \Omega\cdot\text{m}$, tiết diện đều $S = 2\text{ mm}^2$, có dòng điện không đổi cường độ $I = 4\text{ A}$ chạy qua. Cường độ điện trường bên trong dây dẫn có độ lớn bằng\\
+\textbf{A.} $0{,}017\text{ V/m}$. \hfill \textbf{B.} $0{,}034\text{ V/m}$. \hfill \textbf{C.} $0{,}068\text{ V/m}$. \hfill \textbf{D.} $0{,}34\text{ V/m}$.
+
+\textbf{Câu 12.} Một thanh kim loại thẳng $OA$ chiều dài $l = 0{,}5\text{ m}$ quay đều với tốc độ góc $\omega = 20\text{ rad/s}$ quanh đầu cố định $O$ trong mặt phẳng vuông góc với các đường sức của từ trường đều có cảm ứng từ $B = 0{,}4\text{ T}$ (như hình vẽ). Suất điện động cảm ứng xuất hiện giữa hai đầu thanh $O$ và $A$ có độ lớn bằng
+\begin{center}
+\begin{tikzpicture}[>=stealth, line join=round, line cap=round]
+   % Các kí hiệu từ trường đi vào mặt phẳng
+   \foreach \x in {-1.5, -0.5, 0.5, 1.5} {
+      \foreach \y in {-1.2, 0.0, 1.2} {
+         \node[muted!70, font=\small] at (\x, \y) {$\otimes$};
+      }
+   }
+   \node[muted, font=\small] at (1.95, 1.2) {$\vec{B}$};
+   % Quỹ đạo đầu A
+   \draw[muted, dashed] (0, 0) circle (1.45cm);
+   % Thanh kim loại OA
+   \draw[primary, very thick] (0, 0) -- (35:1.45) node[midway, above left=-1pt, black] {$l$};
+   % Chiều quay omega
+   \draw[accent, thick, ->] (45:1.05) arc (45:105:1.05) node[midway, above right=1pt, black] {$\omega$};
+   % Đánh dấu O và A
+   \fill[accent]  (0, 0) circle (1.5pt) node[below left=1pt, black] {$O$};
+   \fill[primary] (35:1.45) circle (1.4pt) node[above right=1pt, black] {$A$};
+\end{tikzpicture}
+\end{center}
+\textbf{A.} $0{,}5\text{ V}$. \hfill \textbf{B.} $2{,}0\text{ V}$. \hfill \textbf{C.} $4{,}0\text{ V}$. \hfill \textbf{D.} $1{,}0\text{ V}$.
+
+\textbf{Câu 13.} Một ống dây thẳng dài (solenoid) gồm $N = 1000$ vòng dây quấn đều trên chiều dài $l = 40\text{ cm}$, tiết diện ngang $S = 20\text{ cm}^2$, lõi không khí (coi $\mu = 1$). Khi cho dòng điện không đổi cường độ $I = 5\text{ A}$ chạy qua ống dây, năng lượng từ trường tích lũy bên trong ống dây bằng\\
+\textbf{A.} $25\pi\text{ mJ}$. \hfill \textbf{B.} $12{,}5\pi\text{ mJ}$. \hfill \textbf{C.} $50\pi\text{ mJ}$. \hfill \textbf{D.} $100\pi\text{ mJ}$.
+
+\textbf{Câu 14.} Phát biểu nào sau đây là \textbf{sai} khi nói về điện trường xoáy và dòng điện dịch theo lý thuyết trường điện từ của Maxwell?\\
+\textbf{A.} Đường sức của điện trường xoáy là những đường cong kín, không có điểm đầu và điểm cuối.\\
+\textbf{B.} Mọi từ trường biến thiên theo thời gian đều sinh ra điện trường xoáy trong không gian xung quanh, kể cả trong chân không.\\
+\textbf{C.} Dòng điện dịch có bản chất là dòng chuyển dời có hướng của các hạt mang điện tự do và gây ra hiệu ứng tỏa nhiệt Jun--Lenxơ.\\
+\textbf{D.} Vectơ mật độ dòng điện dịch tại một điểm được xác định bởi $\vec{j}_d = \dfrac{\partial \vec{D}}{\partial t}$ và có khả năng sinh ra từ trường giống như dòng điện dẫn.
+
+\textbf{Câu 15.} Xét một mạch điện $RLC$ nối tiếp thực hiện dao động điện từ cưỡng bức dưới tác dụng của suất điện động xoay chiều $e = E_0\cos(\omega t)$ (với $R, L, C$ dương, không đổi và tần số góc $\omega$ thay đổi được). Khi xảy ra hiện tượng cộng hưởng điện trong mạch, phát biểu nào sau đây là \textbf{đúng}?\\
+\textbf{A.} Tần số góc của suất điện động cưỡng bức thỏa mãn $\omega = \dfrac{1}{LC}$.\\
+\textbf{B.} Dòng điện trong mạch cùng pha với suất điện động cưỡng bức và có biên độ đạt cực đại.\\
+\textbf{C.} Điện áp hiệu dụng giữa hai đầu cuộn cảm thuần và hai đầu tụ điện đều bằng không.\\
+\textbf{D.} Công suất tiêu thụ trung bình của mạch đạt giá trị cực tiểu bằng $\dfrac{E_0^2}{2R}$.
+
+\vspace{6pt}
+\begin{center}
+   \textbf{--- HẾT ---}
+\end{center}
+
+\newpage
+
+% ==================== ĐÁP ÁN & HƯỚNG DẪN ====================
+\begin{center}
+   {\Large \bfseries \color{accent} ĐÁP ÁN VÀ HƯỚNG DẪN GIẢI NHANH -- ĐỀ SỐ 01}\\[4pt]
+   \rule{\textwidth}{0.8pt}
+\end{center}
+
+\subsection*{\color{primary} Bảng đáp án}
+\begin{center}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lccccccccccccccc}
+\toprule
+\textbf{Câu} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+\midrule
+\textbf{Đáp án} & \textbf{C} & \textbf{D} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{A} & \textbf{B} & \textbf{D} & \textbf{A} & \textbf{C} & \textbf{B} & \textbf{D} & \textbf{A} & \textbf{C} & \textbf{B} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{\color{primary} Hướng dẫn giải nhanh}
+
+\textbf{Câu 1 (C):} Chia vòng dây thành các phần tử tích điện $dq$; do tính đối xứng, thành phần vuông góc với trục triệt tiêu, chỉ còn thành phần dọc trục:
+\[
+E = \frac{qh}{4\pi\varepsilon_0(R^2 + h^2)^{3/2}} = \frac{q\cdot\dfrac{R}{\sqrt{2}}}{4\pi\varepsilon_0\left(\dfrac{3R^2}{2}\right)^{3/2}} = \frac{q}{6\sqrt{3}\pi\varepsilon_0 R^2}.
+\]
+
+\textbf{Câu 2 (D):} Áp dụng định lý Ostrogradski--Gauss cho mặt cầu đồng tâm bán kính $r$:
+\begin{itemize}
+   \item Bên trong quả cầu ($r_1 = \dfrac{R}{2} < R$): $E_1\cdot 4\pi r_1^2 = \dfrac{\rho}{\varepsilon_0}\cdot\dfrac{4}{3}\pi r_1^3 \implies E_1 = \dfrac{\rho r_1}{3\varepsilon_0} = \dfrac{\rho R}{6\varepsilon_0}$.
+   \item Bên ngoài quả cầu ($r_2 = 2R > R$): $E_2\cdot 4\pi r_2^2 = \dfrac{\rho}{\varepsilon_0}\cdot\dfrac{4}{3}\pi R^3 \implies E_2 = \dfrac{\rho R^3}{3\varepsilon_0 r_2^2} = \dfrac{\rho R}{12\varepsilon_0}$.
+\end{itemize}
+Suy ra $\dfrac{E_1}{E_2} = 2$.
+
+\textbf{Câu 3 (A):} Áp dụng hệ thức $\vec{E} = -\overrightarrow{\text{grad}}\,V$, tại điểm $M(1; 2; 3)$ ta có:
+\[
+E_x = -\frac{\partial V}{\partial x} = -(6x - 4y) = 2\text{ V/m}, \quad
+E_y = -\frac{\partial V}{\partial y} = 4x = 4\text{ V/m}, \quad
+E_z = -\frac{\partial V}{\partial z} = -4\text{ V/m}.
+\]
+Độ lớn cường độ điện trường: $E = \sqrt{E_x^2 + E_y^2 + E_z^2} = \sqrt{2^2 + 4^2 + (-4)^2} = 6\text{ V/m}$.
+
+\textbf{Câu 4 (B):} Cường độ điện trường của dây thẳng dài vô hạn ở khoảng cách $r$ là $E(r) = \dfrac{\lambda}{2\pi\varepsilon_0 r} = \dfrac{2k\lambda}{r}$. Công của lực điện trường:
+\[
+A_{MN} = \int_{r_1}^{r_2} qE(r)\,dr = 2kq\lambda\ln\frac{r_2}{r_1} = 2\cdot 9\cdot 10^9\cdot 5\cdot 10^{-8}\cdot 2\cdot 10^{-7}\cdot \ln e = 1{,}8\cdot 10^{-4}\text{ J} = 0{,}18\text{ mJ}.
+\]
+
+\textbf{Câu 5 (C):} Điện dung của tụ điện cầu đặt trong chân không:
+\[
+C = \frac{4\pi\varepsilon_0 R_1 R_2}{R_2 - R_1} = \frac{R_1 R_2}{k(R_2 - R_1)} = \frac{0{,}02\cdot 0{,}06}{9\cdot 10^9\cdot (0{,}06 - 0{,}02)} = \frac{1}{300}\cdot 10^{-9}\text{ F}.
+\]
+Điện tích của tụ điện: $Q = CU = \dfrac{1}{300}\cdot 10^{-9}\cdot 300 = 10^{-9}\text{ C} = 1{,}0\text{ nC}$.
+
+\textbf{Câu 6 (A):} Vì đã ngắt tụ khỏi nguồn nên điện tích $Q$ trên các bản tụ không đổi. Khi tăng khoảng cách hai bản từ $d$ lên $2d$, điện dung $C = \dfrac{\varepsilon_0 S}{d}$ giảm $2$ lần. Do đó năng lượng điện trường $W = \dfrac{Q^2}{2C}$ tăng $2$ lần.
+
+\textbf{Câu 7 (B):} Theo nguyên lý chồng chất từ trường và quy tắc nắm tay phải, cảm ứng từ do hai đoạn thẳng bán vô hạn và nửa vòng tròn gây ra tại $O$ đều hướng ra ngoài mặt phẳng hình vẽ ($\odot$):
+\[
+B_O = B_1 + B_2 + B_{\text{cung}} = \frac{\mu_0 I}{4\pi R} + \frac{\mu_0 I}{4\pi R} + \frac{1}{2}\cdot\frac{\mu_0 I}{2R} = \frac{\mu_0 I}{4\pi R}(\pi + 2).
+\]
+
+\textbf{Câu 8 (D):} Áp dụng định lý Ampere cho đường tròn đồng trục bán kính $r = 2\text{ cm} < R$:
+\[
+\oint \vec{B}\cdot d\vec{l} = \mu_0 I_{\text{trong}} \implies B\cdot 2\pi r = \mu_0 I\frac{r^2}{R^2} \implies B = \frac{\mu_0 I r}{2\pi R^2} = \frac{4\pi\cdot 10^{-7}\cdot 20\cdot 0{,}02}{2\pi\cdot 0{,}04^2} = 5\cdot 10^{-5}\text{ T} = 50\ \mu\text{T}.
+\]
+
+\textbf{Câu 9 (A):} Từ thông ban đầu $\Phi_1 = 0$ (mặt phẳng khung song song $\vec{B}$) và từ thông tại vị trí cân bằng bền $\Phi_2 = NBS$ (vectơ pháp tuyến cùng hướng $\vec{B}$). Công của lực từ:
+\[
+A = I(\Phi_2 - \Phi_1) = NIBS = 50\cdot 2\cdot 0{,}4\cdot (200\cdot 10^{-4}) = 0{,}8\text{ J}.
+\]
+
+\textbf{Câu 10 (C):} Phân tích vận tốc thành $v_\perp = v\sin\alpha$ (tạo chuyển động tròn đều với chu kì $T = \dfrac{2\pi m}{qB}$) và $v_\parallel = v\cos\alpha$ (tạo chuyển động thẳng đều dọc theo $\vec{B}$). Bước xoắn của đường đinh ốc:
+\[
+h = v_\parallel T = \frac{2\pi m v\cos\alpha}{qB}.
+\]
+
+\textbf{Câu 11 (B):} Mật độ dòng điện $j = \dfrac{I}{S} = \dfrac{4}{2\cdot 10^{-6}} = 2\cdot 10^6\text{ A/m}^2$. Theo định luật Ohm dạng vi phân $\vec{j} = \dfrac{1}{\rho}\vec{E}$, suy ra:
+\[
+E = \rho j = 1{,}7\cdot 10^{-8}\cdot 2\cdot 10^6 = 0{,}034\text{ V/m}.
+\]
+
+\textbf{Câu 12 (D):} Xét phần tử thanh $dr$ cách trục quay $O$ một đoạn $r$ chuyển động với vận tốc $v = \omega r$, suất điện động cảm ứng trên toàn thanh có độ lớn:
+\[
+|\mathcal{E}_c| = \int_0^l B\omega r\,dr = \frac{1}{2}B\omega l^2 = \frac{1}{2}\cdot 0{,}4\cdot 20\cdot 0{,}5^2 = 1{,}0\text{ V}.
+\]
+
+\textbf{Câu 13 (A):} Độ tự cảm của ống dây thẳng dài lõi không khí:
+\[
+L = \mu_0\frac{N^2}{l}S = 4\pi\cdot 10^{-7}\cdot\frac{1000^2}{0{,}4}\cdot (20\cdot 10^{-4}) = 2\pi\cdot 10^{-3}\text{ H}.
+\]
+Năng lượng từ trường của ống dây: $W_m = \dfrac{1}{2}LI^2 = \dfrac{1}{2}\cdot 2\pi\cdot 10^{-3}\cdot 5^2 = 25\pi\cdot 10^{-3}\text{ J} = 25\pi\text{ mJ}$.
+
+\textbf{Câu 14 (C):} Dòng điện dịch không phải là dòng chuyển dời của các hạt mang điện tự do mà tương đương về mặt sinh từ trường với điện trường biến thiên theo thời gian ($\vec{j}_d = \dfrac{\partial \vec{D}}{\partial t}$), nên không gây ra tỏa nhiệt Jun--Lenxơ. Các phát biểu A, B, D đều đúng theo hai luận điểm của Maxwell.
+
+\textbf{Câu 15 (B):} Hiện tượng cộng hưởng điện xảy ra khi $\omega = \omega_0 = \dfrac{1}{\sqrt{LC}}$ (A sai), tức $Z_L = Z_C$. Khi đó tổng trở $Z = \sqrt{R^2 + (Z_L - Z_C)^2} = R$ đạt cực tiểu nên biên độ dòng điện $I_0 = \dfrac{E_0}{R}$ đạt cực đại, độ lệch pha $\varphi = 0$ (cùng pha với $e$) và công suất tiêu thụ trung bình đạt cực đại $P_{\max} = \dfrac{E_0^2}{2R}$ (D sai). Điện áp tức thời trên cuộn cảm và tụ điện ngược pha nhau ($u_L + u_C = 0$) chứ điện áp hiệu dụng $U_L = U_C$ không bằng không (C sai).
+
+\end{document}

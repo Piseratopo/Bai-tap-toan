@@ -1,0 +1,474 @@
+\documentclass[a4paper]{article}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, vietnamese]{babel}
+\setmainfont{Times New Roman}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{xcolor}
+\usepackage{tikz-3dplot}
+\usepackage{hyperref}
+\definecolor{primary}{RGB}{6, 117, 202}
+\definecolor{accent}{RGB}{160, 45, 45}
+\definecolor{muted}{RGB}{90, 95, 105}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+
+\begin{center}
+   {\Large \bfseries \color{primary} ĐỀ THI MẪU KIỂM TRA CUỐI HỌC KÌ I -- MÔN TOÁN 12} \\[6pt]
+   {\bfseries \color{muted} Đề số 02}
+\end{center}
+
+\vspace{2pt}
+
+% ==================== PHẦN I ====================
+\section*{\color{primary} PHẦN I. TRẮC NGHIỆM}
+\textit{Trả lời từ câu 1 đến câu 12. Ở mỗi câu, chỉ chọn một đáp án đúng nhất trong các đáp án A, B, C, D.}
+
+\textbf{Câu 1.} Số giá trị nguyên của tham số $m$ để đường thẳng $y = m$ cắt đồ thị hàm số $y = x^3 - 3x + 1$ tại ba điểm phân biệt là\\
+\textbf{A.} $2$. \hfill \textbf{B.} $3$. \hfill \textbf{C.} $4$. \hfill \textbf{D.} $5$.
+
+\textbf{Câu 2.} Trong không gian $Oxyz$, cho hai vectơ $\vec{a} = (1; -2; 2)$ và $\vec{b} = (2; 1; -2)$. Côsin của góc giữa hai vectơ $\vec{a}$ và $\vec{b}$ bằng\\
+\textbf{A.} $-\dfrac{4}{9}$. \hfill \textbf{B.} $-\dfrac{2}{9}$. \hfill \textbf{C.} $\dfrac{2}{9}$. \hfill \textbf{D.} $\dfrac{4}{9}$.
+
+\textbf{Câu 3.} Cho hàm số $y = f(x)$ xác định trên $\mathbb{R}\setminus\{1\}$ và có bảng biến thiên như sau:
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+    % Khung bảng
+    \draw (0,0) rectangle (8.1,3.3);
+    \draw (1.4,0) -- (1.4,3.3);
+    \draw (0,2.6) -- (8.1,2.6);
+    \draw (0,1.9) -- (8.1,1.9);
+    % Hàng x
+    \node at (0.7,2.95) {$x$};
+    \node at (1.9,2.95) {$-\infty$};
+    \node at (3.7,2.95) {$0$};
+    \node at (5.6,2.95) {$1$};
+    \node at (7.5,2.95) {$+\infty$};
+    % Vạch kép tại x = 1
+    \draw[double, double distance=2pt] (5.6,0) -- (5.6,2.6);
+    % Hàng f'(x)
+    \node at (0.7,2.25) {$f'(x)$};
+    \node at (2.8,2.25) {$+$};
+    \node at (3.7,2.25) {$0$};
+    \node at (4.65,2.25) {$-$};
+    \node at (6.55,2.25) {$-$};
+    % Hàng f(x)
+    \node at (0.7,0.95) {$f(x)$};
+    \node (A) at (1.9,0.85) {$2$};
+    \node (B) at (3.7,1.45) {$4$};
+    \node (C) at (5.15,0.28) {$-\infty$};
+    \node (D) at (5.95,1.6) {$5$};
+    \node (E) at (7.5,0.55) {$-1$};
+    % Mũi tên biến thiên
+    \draw[->] (A) -- (B);
+    \draw[->] (B) -- (C);
+    \draw[->] (D) -- (E);
+\end{tikzpicture}
+\end{center}
+Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y = f(x)$ là\\
+\textbf{A.} $1$. \hfill \textbf{B.} $2$. \hfill \textbf{C.} $3$. \hfill \textbf{D.} $4$.
+
+\textbf{Câu 4.} Trong không gian $Oxyz$, cho hai điểm $A(1; 2; -1)$ và $B(3; 0; 3)$. Tọa độ điểm $M$ thuộc trục $Ox$ sao cho $MA = MB$ là\\
+\textbf{A.} $M(2; 0; 0)$. \hfill \textbf{B.} $M(1; 0; 0)$. \hfill \textbf{C.} $M(-3; 0; 0)$. \hfill \textbf{D.} $M(3; 0; 0)$.
+
+\textbf{Câu 5.} Điểm kiểm tra môn Toán của $50$ học sinh được thống kê trong bảng ghép nhóm sau:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Khoảng điểm} & $[4; 5)$ & $[5; 6)$ & $[6; 7)$ & $[7; 8)$ & $[8; 9)$ \\
+\midrule
+\textbf{Số học sinh} & $5$ & $12$ & $18$ & $10$ & $5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Tứ phân vị thứ nhất $Q_1$ của mẫu số liệu ghép nhóm trên thuộc nhóm \\
+\textbf{A.} $[4; 5)$. \hfill \textbf{B.} $[5; 6)$. \hfill \textbf{C.} $[6; 7)$. \hfill \textbf{D.} $[7; 8)$.
+
+\textbf{Câu 6.} Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = x^4 - 2x^2 + 3$ trên đoạn $[0; 2]$. Giá trị của biểu thức $M + 2m$ bằng\\
+\textbf{A.} $11$. \hfill \textbf{B.} $13$. \hfill \textbf{C.} $15$. \hfill \textbf{D.} $17$.
+
+\textbf{Câu 7.} Cho tứ diện $ABCD$. Gọi $M$ và $N$ lần lượt là trung điểm của hai cạnh $AB$ và $CD$. Khẳng định nào dưới đây đúng?
+\begin{center}
+\tdplotsetmaincoords{65}{115}
+\begin{tikzpicture}[tdplot_main_coords, >=stealth, line join=round, line cap=round]
+   % Đỉnh tứ diện ABCD (BD khuất ở phía sau)
+   \coordinate (A) at (0.9, 0.1, 2.3);
+   \coordinate (B) at (1.7, -0.4, 0);
+   \coordinate (C) at (2.3, 1.3, 0);
+   \coordinate (D) at (-0.4, 2.2, 0);
+   % Trung điểm M của AB và N của CD
+   \coordinate (M) at (1.3, -0.15, 1.15);
+   \coordinate (N) at (0.95, 1.75, 0);
+   % Cạnh khuất
+   \draw[muted!85, thin, dashed] (B) -- (D);
+   % Cạnh nhìn thấy
+   \draw[primary, thick] (B) -- (C) -- (D);
+   \draw[primary, thick] (A) -- (B) (A) -- (C) (A) -- (D);
+   % Vectơ MN đi qua bên trong tứ diện
+   \draw[accent, very thick, dashed, ->] (M) -- (N);
+   % Đánh dấu đỉnh và trung điểm
+   \fill[primary] (A) circle (1.2pt) node[above=2pt, black] {$A$};
+   \fill[primary] (B) circle (1.2pt) node[below left=1pt, black] {$B$};
+   \fill[primary] (C) circle (1.2pt) node[below=2pt, black] {$C$};
+   \fill[primary] (D) circle (1.2pt) node[right=2pt, black] {$D$};
+   \fill[accent]  (M) circle (1.3pt) node[above left=1pt, black] {$M$};
+   \fill[accent]  (N) circle (1.3pt) node[below right=1pt, black] {$N$};
+\end{tikzpicture}
+\end{center}
+\textbf{A.} $\overrightarrow{MN} = \overrightarrow{AC} + \overrightarrow{BD}$. \hfill \textbf{B.} $\overrightarrow{MN} = \dfrac{1}{2}(\overrightarrow{AC} - \overrightarrow{BD})$.\\
+\textbf{C.} $\overrightarrow{MN} = \dfrac{1}{2}(\overrightarrow{AD} - \overrightarrow{BC})$. \hfill \textbf{D.} $\overrightarrow{MN} = \dfrac{1}{2}(\overrightarrow{AC} + \overrightarrow{BD})$.
+
+\textbf{Câu 8.} Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y = \dfrac{1}{3}x^3 - mx^2 + (2m + 3)x - 1$ đồng biến trên $\mathbb{R}$?\\
+\textbf{A.} $3$. \hfill \textbf{B.} $4$. \hfill \textbf{C.} $5$. \hfill \textbf{D.} $6$.
+
+\textbf{Câu 9.} Đường tiệm cận xiên của đồ thị hàm số $y = \dfrac{2x^2 - 3x + 5}{x + 1}$ đi qua điểm \\
+\textbf{A.} $(0; 5)$. \hfill \textbf{B.} $(1; 3)$. \hfill \textbf{C.} $(2; 1)$. \hfill \textbf{D.} $(3; 1)$.
+
+\textbf{Câu 10.} Thời gian di chuyển từ nhà đến trường (đơn vị: phút) của $40$ học sinh lớp 12A được thống kê trong bảng ghép nhóm sau:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Thời gian (phút)} & $[0; 10)$ & $[10; 20)$ & $[20; 30)$ & $[30; 40)$ \\
+\midrule
+\textbf{Số học sinh} & $5$ & $10$ & $15$ & $10$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Phương sai của mẫu số liệu ghép nhóm trên bằng\\
+\textbf{A.} $87{,}50$. \hfill \textbf{B.} $90{,}25$. \hfill \textbf{C.} $93{,}75$. \hfill \textbf{D.} $96{,}25$.
+
+\textbf{Câu 11.} Cho tứ diện đều $ABCD$ có độ dài mỗi cạnh bằng $a$. Gọi $M$ là trung điểm của cạnh $CD$. Tích vô hướng $\overrightarrow{AB}\cdot\overrightarrow{AM}$ bằng
+\begin{center}
+\tdplotsetmaincoords{65}{115}
+\begin{tikzpicture}[tdplot_main_coords, >=stealth, line join=round, line cap=round]
+   \pgfmathsetmacro{\L}{2.6}
+   \pgfmathsetmacro{\R}{\L/sqrt(3)}
+   \pgfmathsetmacro{\H}{\L*sqrt(2/3)}
+   % Tứ diện đều ABCD cạnh L (BD khuất ở phía sau)
+   \coordinate (A) at (0, 0, \H);
+   \coordinate (B) at ({\R*cos(260)}, {\R*sin(260)}, 0);
+   \coordinate (C) at ({\R*cos(20)}, {\R*sin(20)}, 0);
+   \coordinate (D) at ({\R*cos(140)}, {\R*sin(140)}, 0);
+   % Trung điểm M của CD
+   \coordinate (M) at ({0.5*\R*(cos(20)+cos(140))}, {0.5*\R*(sin(20)+sin(140))}, 0);
+   % Cạnh khuất
+   \draw[muted!85, thin, dashed] (B) -- (D);
+   % Cạnh nhìn thấy
+   \draw[primary, thick] (B) -- (C) -- (D);
+   \draw[primary, thick] (A) -- (C) (A) -- (D);
+   % Hai vectơ AB và AM nằm trên hai mặt trước
+   \draw[accent, very thick, ->] (A) -- (B);
+   \draw[accent, very thick, ->] (A) -- (M);
+   % Đánh dấu đỉnh và trung điểm
+   \fill[primary] (A) circle (1.2pt) node[above=2pt, black] {$A$};
+   \fill[primary] (B) circle (1.2pt) node[left=2pt, black] {$B$};
+   \fill[primary] (C) circle (1.2pt) node[below=2pt, black] {$C$};
+   \fill[primary] (D) circle (1.2pt) node[right=2pt, black] {$D$};
+   \fill[accent]  (M) circle (1.3pt) node[below right=1pt, black] {$M$};
+\end{tikzpicture}
+\end{center}
+\textbf{A.} $\dfrac{a^2}{4}$. \hfill \textbf{B.} $\dfrac{a^2}{2}$. \hfill \textbf{C.} $\dfrac{a^2\sqrt{3}}{2}$. \hfill \textbf{D.} $a^2$.
+
+\textbf{Câu 12.} Hàm số $y = x\ln x$ (với $x > 0$) đạt cực tiểu tại điểm \\
+\textbf{A.} $x = \dfrac{1}{e^2}$. \hfill \textbf{B.} $x = \dfrac{1}{e}$. \hfill \textbf{C.} $x = 1$. \hfill \textbf{D.} $x = e$.
+
+\vspace{6pt}
+
+% ==================== PHẦN II ====================
+\section*{\color{primary} PHẦN II. ĐÚNG/SAI}
+\textit{Trả lời từ câu 13 đến câu 16. Ở mỗi câu, xác định mệnh đề được đưa ra ở mỗi ý a), b), c), d) là đúng hoặc sai.}
+
+\textbf{Câu 13.} Cho hàm số $y = f(x) = x^3 - 3mx^2 + 3(m^2 - 1)x + 1$ (với $m$ là tham số thực).
+\begin{enumerate}[label=\alph*)]
+    \item Với mọi giá trị thực của $m$, hàm số luôn có hai điểm cực trị và khoảng cách giữa hai điểm cực trị của đồ thị hàm số không phụ thuộc vào $m$.
+    \item Hàm số đồng biến trên khoảng $(1; 3)$ khi và chỉ khi $m \ge 4$.
+    \item Tâm đối xứng của đồ thị hàm số luôn nằm trên đường cong cố định $y = x^3 - 3x + 1$.
+    \item Có đúng $2$ giá trị nguyên của tham số $m$ để hàm số $g(x) = f(|x|)$ có đúng $5$ điểm cực trị.
+\end{enumerate}
+
+\textbf{Câu 14.} Một chất điểm chuyển động trên trục $Ox$ với tọa độ vị trí (đơn vị: mét) tại thời điểm $t$ giây ($0 \le t \le 6$) được cho bởi công thức $s(t) = t^3 - 6t^2 + 9t + 2$.
+\begin{enumerate}[label=\alph*)]
+    \item Trong $6$ giây đầu tiên, chất điểm đổi chiều chuyển động đúng $2$ lần.
+    \item Tốc độ lớn nhất của chất điểm trong khoảng thời gian $t \in [0; 4]$ bằng $9\text{ m/s}$.
+    \item Quãng đường chất điểm đi được trong $4$ giây đầu tiên bằng $4\text{ m}$.
+    \item Trong khoảng thời gian từ giây thứ $1$ đến giây thứ $2$, chất điểm chuyển động chậm dần.
+\end{enumerate}
+
+\textbf{Câu 15.} Trong không gian $Oxyz$, cho hình chóp tứ giác đều $S.ABCD$ có tâm đáy trùng với gốc tọa độ $O(0; 0; 0)$, các đỉnh có tọa độ là $A(-3; -3; 0)$, $B(3; -3; 0)$, $C(3; 3; 0)$, $D(-3; 3; 0)$ và $S(0; 0; 4)$.
+\begin{enumerate}[label=\alph*)]
+    \item Độ dài cạnh bên $SA$ của hình chóp bằng $\sqrt{34}$.
+    \item Gọi $H$ là hình chiếu vuông góc của $B$ lên đường thẳng $SC$. Khi đó $\cos\widehat{BHD} = \dfrac{9}{25}$.
+    \item Điểm $K$ nằm trên trục $Oz$ và cách đều hai điểm $A, S$ có cao độ bằng $\dfrac{1}{4}$.
+    \item Với điểm $E$ di động trên đoạn thẳng $BC$, giá trị nhỏ nhất của biểu thức $T = EA^2 + ES^2$ bằng $53$.
+\end{enumerate}
+
+\textbf{Câu 16.} Thống kê doanh thu theo ngày (đơn vị: triệu đồng) trong $40$ ngày của một cửa hàng, người ta thu được mẫu số liệu ghép nhóm sau (với $a, b \in \mathbb{N}^*$):
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Doanh thu (triệu đồng)} & $[10; 14)$ & $[14; 18)$ & $[18; 22)$ & $[22; 26)$ & $[26; 30)$ \\
+\midrule
+\textbf{Số ngày} & $4$ & $a$ & $14$ & $b$ & $4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=\alph*)]
+    \item Khoảng biến thiên của mẫu số liệu ghép nhóm là $20$ triệu đồng.
+    \item Nếu trung vị của mẫu số liệu ghép nhóm là $M_e = 20$ triệu đồng thì $a = b = 9$.
+    \item Nếu số trung bình của mẫu số liệu ghép nhóm là $\overline{x} = 20{,}2$ triệu đồng thì khoảng tứ phân vị của mẫu số liệu bằng $6{,}4$ triệu đồng.
+    \item Khi $a, b$ thay đổi (thỏa mãn $a, b \in \mathbb{N}^*$), giá trị nhỏ nhất của phương sai mẫu số liệu ghép nhóm bằng $17{,}44$.
+\end{enumerate}
+
+\vspace{6pt}
+
+% ==================== PHẦN III ====================
+\section*{\color{primary} PHẦN III. TRẢ LỜI NGẮN}
+\textit{Trả lời từ câu 17 đến câu 22. Với những câu hỏi có đáp án là số thập phân, không làm tròn các bước trung gian, chỉ làm tròn kết quả cuối cùng theo yêu cầu.}
+
+\textbf{Câu 17.} Cho ba số thực không âm $x, y, z$ thỏa mãn $x + y + z = 2026$. Tìm giá trị lớn nhất của biểu thức
+\[
+P = \frac{xy + y^2z + z^3x}{2026^4}
+\]
+(làm tròn kết quả đến hàng phần trăm).
+
+\textbf{Câu 18.} Cho dãy số $(u_n)$ xác định bởi $u_1 = 3$ và $u_{n+1} = \dfrac{2u_n - 1}{u_n + 1}$ với mọi số nguyên dương $n$. Tính giá trị biểu thức
+\[
+S = 30(u_1 + u_2 + u_3 + \dots + u_{2026}).
+\]
+
+
+\textbf{Câu 19.} Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $AB = 4\text{ cm}$ và cạnh bên $SA = 8\text{ cm}$. Một con kiến xuất phát từ đỉnh $A$, bò vòng quanh bốn mặt bên của hình chóp (lần lượt cắt các cạnh bên $SB, SC, SD$) rồi quay trở lại đúng đỉnh $A$. Tính độ dài ngắn nhất của quãng đường con kiến bò theo đơn vị $\text{cm}$ (làm tròn kết quả đến hàng phần mười).
+\begin{center}
+\tdplotsetmaincoords{65}{115}
+\begin{tikzpicture}[tdplot_main_coords, >=stealth, line join=round, line cap=round]
+   \pgfmathsetmacro{\a}{2.0}
+   \pgfmathsetmacro{\h}{3.2}
+   % Hình chóp tứ giác đều S.ABCD (D ở góc khuất phía sau)
+   \coordinate (D) at (0, 0, 0);
+   \coordinate (A) at (\a, 0, 0);
+   \coordinate (B) at (\a, \a, 0);
+   \coordinate (C) at (0, \a, 0);
+   \coordinate (S) at (\a/2, \a/2, \h);
+   % Các giao điểm trên SB, SC, SD của đường đi ngắn nhất
+   \coordinate (P) at ({0.5*\a + 0.607*0.5*\a}, {0.5*\a + 0.607*0.5*\a}, {0.393*\h});
+   \coordinate (Q) at ({0.5*\a - 0.531*0.5*\a}, {0.5*\a + 0.531*0.5*\a}, {0.469*\h});
+   \coordinate (R) at ({0.5*\a - 0.607*0.5*\a}, {0.5*\a - 0.607*0.5*\a}, {0.393*\h});
+   % Cạnh khuất của hình chóp
+   \draw[muted!85, thin, dashed] (D) -- (A) (D) -- (C) (S) -- (D);
+   % Cạnh nhìn thấy của hình chóp
+   \draw[primary, thick] (A) -- (B) -- (C);
+   \draw[primary, thick] (S) -- (A) (S) -- (B) (S) -- (C);
+   % Đường bò của con kiến (mặt trước nét liền, mặt sau nét đứt)
+   \draw[accent, very thick, ->] (A) -- (P);
+   \draw[accent, very thick, ->] (P) -- (Q);
+   \draw[accent, very thick, dashed, ->] (Q) -- (R);
+   \draw[accent, very thick, dashed, ->] (R) -- (A);
+   % Đánh dấu đỉnh
+   \fill[primary] (S) circle (1.2pt) node[above=2pt, black] {$S$};
+   \fill[primary] (A) circle (1.2pt) node[below left=1pt, black] {$A$};
+   \fill[primary] (B) circle (1.2pt) node[below=2pt, black] {$B$};
+   \fill[primary] (C) circle (1.2pt) node[below right=1pt, black] {$C$};
+   \fill[muted]   (D) circle (1.1pt) node[above left=1pt, black] {$D$};
+   \fill[accent]  (P) circle (1.2pt);
+   \fill[accent]  (Q) circle (1.2pt);
+   \fill[accent]  (R) circle (1.2pt);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Câu 20.} Một mẫu số liệu ghép nhóm có cỡ mẫu $n = 40$ được chia thành $4$ nhóm liên tiếp là $[0; 10)$, $[10; 20)$, $[20; 30)$ và $[30; 40)$, trong đó tần số của mỗi nhóm đều là số nguyên dương. Biết rằng số trung bình của mẫu số liệu ghép nhóm là $\overline{x} = 21$. Tìm giá trị nhỏ nhất có thể của phương sai $s^2$ của mẫu số liệu ghép nhóm đó.
+
+\textbf{Câu 21.} Cho một đa giác đều gồm $12$ đỉnh. Chọn ngẫu nhiên $4$ đỉnh trong $12$ đỉnh của đa giác đều đó. Biết xác suất để $4$ đỉnh được chọn tạo thành một tứ giác không có cạnh nào là cạnh của đa giác đều là phân số tối giản $\dfrac{p}{q}$ (với $p, q \in \mathbb{N}^*$), hãy tính $p + q$.
+
+\textbf{Câu 22.} Cho một khối chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $6\text{ cm}$ và chiều cao bằng $12\text{ cm}$. Người ta cắt từ khối chóp này một khối trụ có một đáy nằm trên mặt phẳng đáy $(ABCD)$ và đường tròn đáy còn lại tiếp xúc với tất cả bốn mặt bên của hình chóp. Tính thể tích lớn nhất của khối trụ đó theo đơn vị $\text{cm}^3$ (làm tròn kết quả đến hàng phần mười).
+
+\begin{center}
+    \textbf{--- HẾT ---}
+\end{center}
+
+\newpage
+
+% ==================== ĐÁP ÁN & HƯỚNG DẪN ====================
+\begin{center}
+    {\Large \bfseries \color{accent} ĐÁP ÁN VÀ HƯỚNG DẪN GIẢI NHANH -- ĐỀ SỐ 02}\\[4pt]
+    \rule{\textwidth}{0.8pt}
+\end{center}
+
+\subsection*{\color{primary} Phần I.}
+\begin{center}
+\begin{tabular}{lcccccccccccc}
+\toprule
+\textbf{Câu} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
+\midrule
+\textbf{Đáp án} & \textbf{B} & \textbf{A} & \textbf{C} & \textbf{D} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{C} & \textbf{D} & \textbf{C} & \textbf{B} & \textbf{B} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Câu 1 (B):} Hàm số $y = x^3 - 3x + 1$ có $y_{\text{CĐ}} = 3$, $y_{\text{CT}} = -1$. Đường thẳng $y = m$ cắt đồ thị tại $3$ điểm phân biệt khi $-1 < m < 3 \Rightarrow m \in \{0; 1; 2\}$ ($3$ giá trị).
+
+\textbf{Câu 2 (A):} $\cos(\vec{a}, \vec{b}) = \dfrac{1\cdot 2 + (-2)\cdot 1 + 2\cdot (-2)}{\sqrt{1+4+4}\cdot\sqrt{4+1+4}} = -\dfrac{4}{9}$.
+
+\textbf{Câu 3 (C):} Có hai tiệm cận ngang $y = 2$ (khi $x \to -\infty$) và $y = -1$ (khi $x \to +\infty$); có một tiệm cận đứng $x = 1$ (vì $\lim_{x \to 1^-} f(x) = -\infty$). Tổng cộng $3$ đường tiệm cận.
+
+\textbf{Câu 4 (D):} $M(x; 0; 0) \in Ox$. $MA^2 = MB^2 \Leftrightarrow (x - 1)^2 + 5 = (x - 3)^2 + 9 \Leftrightarrow 4x = 12 \Leftrightarrow x = 3 \Rightarrow M(3; 0; 0)$.
+
+\textbf{Câu 5 (B):} Cỡ mẫu $n = 50 \Rightarrow \dfrac{n}{4} = 12{,}5$. Tần số tích lũy nhóm $[4; 5)$ là $5$, nhóm $[5; 6)$ là $17 \ge 12{,}5$, nên $Q_1 \in [5; 6)$.
+
+\textbf{Câu 6 (C):} $y' = 4x^3 - 4x = 0 \Leftrightarrow x = 0$ hoặc $x = 1$ (trên $[0; 2]$). Ta có $y(0) = 3, y(1) = 2, y(2) = 11 \Rightarrow M = 11, m = 2 \Rightarrow M + 2m = 15$.
+
+\textbf{Câu 7 (D):} $\overrightarrow{MN} = \overrightarrow{MA} + \overrightarrow{AC} + \overrightarrow{CN}$ và $\overrightarrow{MN} = \overrightarrow{MB} + \overrightarrow{BD} + \overrightarrow{DN}$. Cộng hai vế thu được $2\overrightarrow{MN} = \overrightarrow{AC} + \overrightarrow{BD}$.
+
+\textbf{Câu 8 (C):} $y' = x^2 - 2mx + 2m + 3 \ge 0\;\forall x \in \mathbb{R} \Leftrightarrow \Delta' = m^2 - 2m - 3 \le 0 \Leftrightarrow -1 \le m \le 3$. Có $5$ giá trị nguyên $m \in \{-1; 0; 1; 2; 3\}$.
+
+\textbf{Câu 9 (D):} $y = 2x - 5 + \dfrac{10}{x + 1}$, nên tiệm cận xiên là $y = 2x - 5$, đi qua $(3; 1)$.
+
+\textbf{Câu 10 (C):} Giá trị đại diện: $5;\; 15;\; 25;\; 35$. Ta có $\overline{x} = \dfrac{5\cdot 5 + 10\cdot 15 + 15\cdot 25 + 10\cdot 35}{40} = 22{,}5$,\\
+$s^2 = \dfrac{5\cdot 5^2 + 10\cdot 15^2 + 15\cdot 25^2 + 10\cdot 35^2}{40} - 22{,}5^2 = 600 - 506{,}25 = 93{,}75$.
+
+\textbf{Câu 11 (B):} $\overrightarrow{AM} = \dfrac{1}{2}(\overrightarrow{AC} + \overrightarrow{AD}) \Rightarrow \overrightarrow{AB}\cdot\overrightarrow{AM} = \dfrac{1}{2}(\overrightarrow{AB}\cdot\overrightarrow{AC} + \overrightarrow{AB}\cdot\overrightarrow{AD}) = \dfrac{1}{2}\left(\dfrac{a^2}{2} + \dfrac{a^2}{2}\right) = \dfrac{a^2}{2}$.
+
+\textbf{Câu 12 (B):} $y' = \ln x + 1 = 0 \Leftrightarrow x = \dfrac{1}{e}$. Đạo hàm đổi dấu từ âm sang dương qua $x = \dfrac{1}{e}$ nên hàm số đạt cực tiểu tại $x = \dfrac{1}{e}$.
+
+\subsection*{\color{primary} Phần II.}
+
+\textbf{Câu 13: a) Đúng -- b) Sai -- c) Đúng -- d) Sai.}
+\begin{enumerate}[label=\alph*)]
+    \item $f'(x) = 3[(x - m)^2 - 1] = 0 \Leftrightarrow x_1 = m - 1$ (với $y_1 = m^3 - 3m + 3$) và $x_2 = m + 1$ (với $y_2 = m^3 - 3m - 1$). Khi đó $AB = \sqrt{2^2 + (-4)^2} = 2\sqrt{5}$ không phụ thuộc $m$.
+    \item Hàm số đồng biến trên $(-\infty; m - 1)$ và $(m + 1; +\infty)$, nên đồng biến trên $(1; 3)$ khi $m - 1 \ge 3 \Leftrightarrow m \ge 4$ \textbf{hoặc} $m + 1 \le 1 \Leftrightarrow m \le 0$.
+    \item Tâm đối xứng $I\left(\dfrac{x_1 + x_2}{2}; \dfrac{y_1 + y_2}{2}\right) = (m; m^3 - 3m + 1)$ luôn thuộc đồ thị $y = x^3 - 3x + 1$.
+    \item Số cực trị của $g(x) = f(|x|)$ là $2k + 1$ với $k$ là số cực trị dương của $f(x)$. Để $2k + 1 = 5 \Leftrightarrow k = 2 \Leftrightarrow m - 1 > 0 \Leftrightarrow m > 1$, có vô số giá trị nguyên của $m$.
+\end{enumerate}
+
+\textbf{Câu 14: a) Đúng -- b) Đúng -- c) Sai -- d) Sai.}
+\begin{enumerate}[label=\alph*)]
+    \item $v(t) = s'(t) = 3(t - 1)(t - 3)$ đổi dấu $2$ lần tại $t = 1$ và $t = 3$ trên $(0; 6)$.
+    \item Trên $[0; 4]$, $v(0) = 9$, $v(2) = -3$, $v(4) = 9$, nên tốc độ $|v(t)|$ lớn nhất bằng $9\text{ m/s}$.
+    \item $s(0) = 2,\; s(1) = 6,\; s(3) = 2,\; s(4) = 6$. Quãng đường đi được là $|6 - 2| + |2 - 6| + |6 - 2| = 12\text{ m}$ (số $4\text{ m}$ chỉ là độ dịch chuyển).
+    \item Trên $(1; 2)$, $v(t) < 0$ và $a(t) = 6t - 12 < 0$. Vì $v(t)$ và $a(t)$ cùng dấu nên chất điểm chuyển động nhanh dần (theo chiều âm).
+\end{enumerate}
+
+\textbf{Câu 15: a) Đúng -- b) Sai -- c) Sai -- d) Sai.}
+\begin{enumerate}[label=\alph*)]
+    \item $SA = \sqrt{(-3)^2 + (-3)^2 + (-4)^2} = \sqrt{34}$.
+    \item $H \in SC \Rightarrow \overrightarrow{SH} = t\overrightarrow{SC} = (3t; 3t; -4t) \Rightarrow H(3t; 3t; 4 - 4t)$ và $\overrightarrow{BH} = (3t - 3;\; 3t + 3;\; 4 - 4t)$. Từ $\overrightarrow{BH}\cdot\overrightarrow{SC} = 0 \Leftrightarrow 34t - 16 = 0 \Leftrightarrow t = \dfrac{8}{17}$, suy ra $\overrightarrow{HB} = \dfrac{3}{17}(9; -25; -12)$ và $\overrightarrow{HD} = \dfrac{3}{17}(-25; 9; -12)$. Do đó $\cos\widehat{BHD} = \dfrac{9\cdot(-25) + (-25)\cdot 9 + (-12)^2}{9^2 + (-25)^2 + (-12)^2} = \dfrac{-306}{850} = -\dfrac{9}{25}$ (góc $\widehat{BHD}$ tù).
+    \item $K(0; 0; z) \in Oz$. $KA^2 = KS^2 \Leftrightarrow 18 + z^2 = (z - 4)^2 \Leftrightarrow 8z = -2 \Leftrightarrow z = -\dfrac{1}{4}$.
+    \item $E(3; y; 0)$ với $y \in [-3; 3]$. Ta có $T = EA^2 + ES^2 = \big(36 + (y + 3)^2\big) + (9 + y^2 + 16) = 2y^2 + 6y + 70 = 2(y + 1{,}5)^2 + 65{,}5 \ge 65{,}5$ (đạt tại $y = -1{,}5 \in [-3; 3]$).
+\end{enumerate}
+
+\textbf{Câu 16: a) Đúng -- b) Đúng -- c) Sai -- d) Đúng.}
+\begin{enumerate}[label=\alph*)]
+    \item Hai nhóm đầu và cuối có tần số khác $0$ nên $R = 30 - 10 = 20$.
+    \item Từ tổng số ngày $n = 40$ suy ra $4 + a + 14 + b + 4 = 40 \Leftrightarrow a + b = 18$. Do $M_e = 20 \in [18; 22)$ nên nhóm chứa trung vị là $[18; 22)$ (với $\dfrac{n}{2} = 20$). Ta có $M_e = 18 + \dfrac{20 - (4 + a)}{14}\cdot 4 = 20 \Leftrightarrow \dfrac{16 - a}{14} = \dfrac{1}{2} \Leftrightarrow a = 9 \Rightarrow b = 9$ (thỏa mãn $4 + a = 13 < 20 \le 27$).
+    \item Ta có $\overline{x} = \dfrac{4\cdot 12 + 16a + 14\cdot 20 + 24b + 4\cdot 28}{40} = 20 + \dfrac{b - a}{10} = 20{,}2 \Leftrightarrow b - a = 2$;\\
+    kết hợp $a + b = 18$ được $a = 8,\; b = 10$. Tần số tích lũy các nhóm là $4;\; 12;\; 26;\; 36;\; 40$. Khi đó $Q_1 = 14 + \dfrac{10 - 4}{8}\cdot 4 = 17$, $Q_3 = 22 + \dfrac{30 - 26}{10}\cdot 4 = 23{,}6 \Rightarrow \Delta_Q = 23{,}6 - 17 = 6{,}6$.
+    \item Ta có $\dfrac{1}{40}\sum m_i(x_i - 20)^2 = \dfrac{4\cdot 64 + 16a + 14\cdot 0 + 16b + 4\cdot 64}{40} = \dfrac{512 + 16\cdot 18}{40} = 20$. Suy ra $$s^2 = \dfrac{1}{40}\sum m_i(x_i - 20)^2 - (\overline{x} - 20)^2 = 20 - \left(\dfrac{b - a}{10}\right)^2.$$ Do $a, b \in \mathbb{N}^*$ và $a + b = 18$ nên $|b - a| = |18 - 2a| \le 16$, suy ra $s^2 \ge 20 - 1{,}6^2 = 17{,}44$ (đạt khi $(a; b) = (1; 17)$ hoặc $(17; 1)$).
+\end{enumerate}
+
+\subsection*{\color{primary} Phần III.}
+
+\textbf{Câu 17 -- Đáp số: $0{,}11$} \textit{(với $\max P = \dfrac{27}{256}$).} \\
+Đặt $S = 2026$ và $Q = xy + y^2z + z^3x$ với $x, y, z \ge 0,\; x + y + z = S$. Xét hai trường hợp theo $z$:
+\begin{itemize}
+    \item \textbf{TH1: $z \ge 45$.} Vì $z > 1$ và $y \le x + y = S - z$, ta có $x + yz = (S - z) + y(z - 1) \le z(S - z)$. Mặt khác $z^3 - z(S - z) = z(z^2 + z - 2026) \ge 45(45^2 + 45 - 2026) = 1980 > 0$, nên $z^3 - x - yz > 0$. Suy ra:
+    \[
+    Q = z^3(x + y) - y(z^3 - x - yz) \le z^3(S - z).
+    \]
+    Xét $g(z) = z^3(S - z)$ trên $[0; S]$ có $g'(z) = z^2(3S - 4z) = 0 \Leftrightarrow z = \dfrac{3S}{4}$ (hoặc $z = 0$), suy ra
+    \[
+    g(z) \le g\!\left(\frac{3S}{4}\right) = \frac{27}{256}S^4.
+    \]
+    \item \textbf{TH2: $0 \le z < 45$.} Vì $x, y \le S$ và $45^2 = 2025 < S$, ta có $xy \le S^2$, $y^2z < 45S^2$, $z^3x < 45^3 S < 45S^2$, nên
+    \[
+    Q < 91S^2 < \frac{27}{256}S^4 \quad \left(\text{do } \frac{27}{256}S^2 > \frac{1}{10}\cdot 2000^2 = 400\,000 > 91\right).
+    \]
+\end{itemize}
+Từ cả hai trường hợp suy ra $P = \dfrac{Q}{S^4} \le \dfrac{27}{256} = 0{,}10546875 \approx 0{,}11$. Dấu bằng xảy ra khi và chỉ khi $y = 0,\; x = \dfrac{2026}{4} = 506{,}5,\; z = \dfrac{3\cdot 2026}{4} = 1519{,}5$.
+
+\textbf{Câu 18 -- Đáp số: $6388$.} \\
+Tính trực tiếp các số hạng đầu tiên của dãy số $(u_n)$:
+\[
+u_1 = 3,\quad u_2 = \frac{5}{4},\quad u_3 = \frac{2}{3},\quad u_4 = \frac{1}{5},\quad u_5 = -\frac{1}{2},\quad u_6 = -4,\quad u_7 = 3 = u_1.
+\]
+Do đó dãy số $(u_n)$ tuần hoàn với chu kì $6$. Tổng một chu kì $6$ số hạng là $3 + \dfrac{5}{4} + \dfrac{2}{3} + \dfrac{1}{5} - \dfrac{1}{2} - 4 = \dfrac{37}{60}$. Vì $2026 = 6 \cdot 337 + 4$, ta có:
+\[
+S = 30\left[337\cdot\frac{37}{60} + \left(3 + \frac{5}{4} + \frac{2}{3} + \frac{1}{5}\right)\right] = 30\cdot\frac{12469 + 307}{60} = 30\cdot\frac{3194}{15} = 6388.
+\]
+
+\textbf{Câu 19 -- Đáp số: $13{,}6$.} \\
+Mỗi mặt bên của hình chóp là tam giác cân có cạnh bên $8$, cạnh đáy $4$. Gọi $\alpha = \widehat{ASB}$, theo định lí côsin:
+\[
+\cos\alpha = \frac{8^2 + 8^2 - 4^2}{2\cdot 8\cdot 8} = \frac{7}{8} \implies \sin\alpha = \frac{\sqrt{15}}{8}.
+\]
+Trải bốn mặt bên liên tiếp ra cùng một mặt phẳng, ta được hình gồm $4$ tam giác cân ghép lại với góc ở đỉnh $\widehat{ASA'} = 4\alpha \approx 115{,}82^\circ < 180^\circ$.
+\begin{center}
+\begin{tikzpicture}[>=stealth, line join=round, line cap=round]
+   \pgfmathsetmacro{\r}{3.5}
+   \pgfmathsetmacro{\al}{acos(7/8)}
+   \coordinate (S)  at (0, 0);
+   \coordinate (A)  at ({-90 - 2*\al}:\r);
+   \coordinate (B)  at ({-90 - \al}:\r);
+   \coordinate (C)  at (-90:\r);
+   \coordinate (D)  at ({-90 + \al}:\r);
+   \coordinate (A') at ({-90 + 2*\al}:\r);
+   % Các điểm cắt trên SB, SC, SD
+   \coordinate (P)  at ({-90 - \al}:{\r*17/28});
+   \coordinate (Q)  at (-90:{\r*17/32});
+   \coordinate (R)  at ({-90 + \al}:{\r*17/28});
+   % Khung 4 mặt bên trải phẳng
+   \draw[primary, thick] (S) -- (A) -- (B) -- (C) -- (D) -- (A') -- (S);
+   \draw[primary, thick] (S) -- (B) (S) -- (C) (S) -- (D);
+   % Kí hiệu góc alpha
+   \draw[muted, thin] ({-90 - 2*\al}:0.75) arc ({-90 - 2*\al}:{-90 - \al}:0.75);
+   \node[font=\small] at ({-90 - 1.5*\al}:1.02) {$\alpha$};
+   % Quãng đường ngắn nhất AA'
+   \draw[accent, very thick, ->] (A) -- (A');
+   % Chú thích độ dài cạnh bên và cạnh đáy
+   \path (S) -- (A) node[midway, above left=1pt, font=\small] {$8$};
+   \path (B) -- (C) node[midway, below=1pt, font=\small] {$4$};
+   % Đánh dấu đỉnh
+   \fill[primary] (S)  circle (1.2pt) node[above=2pt, black] {$S$};
+   \fill[primary] (A)  circle (1.2pt) node[left=2pt, black] {$A$};
+   \fill[primary] (B)  circle (1.2pt) node[below left=1pt, black] {$B$};
+   \fill[primary] (C)  circle (1.2pt) node[below=2pt, black] {$C$};
+   \fill[primary] (D)  circle (1.2pt) node[below right=1pt, black] {$D$};
+   \fill[primary] (A') circle (1.2pt) node[right=2pt, black] {$A'$};
+   \fill[accent]  (P)  circle (1.2pt);
+   \fill[accent]  (Q)  circle (1.2pt);
+   \fill[accent]  (R)  circle (1.2pt);
+\end{tikzpicture}
+\end{center}
+Quãng đường ngắn nhất chính là độ dài đoạn thẳng $AA'$:
+\[
+AA' = 2\cdot SA\cdot\sin(2\alpha) = 32\sin\alpha\cos\alpha = 32\cdot\frac{\sqrt{15}}{8}\cdot\frac{7}{8} = \frac{7\sqrt{15}}{2} \approx 13{,}6\text{ cm}.
+\]
+
+\textbf{Câu 20 -- Đáp số: $34$.} \\
+Gọi tần số $4$ nhóm là $m_1, m_2, m_3, m_4 \in \mathbb{N}^*$ ($\sum m_i = 40$) với giá trị đại diện $5, 15, 25, 35$. Đặt $y_i = \dfrac{x_i - 5}{10} \in \{0; 1; 2; 3\}$, khi đó $\overline{y} = \dfrac{21 - 5}{10} = 1{,}6 \Rightarrow m_2 + 2m_3 + 3m_4 = 64$ và $s^2 = 100\left(\dfrac{m_2 + 4m_3 + 9m_4}{40} - 1{,}6^2\right)$.
+Rút $m_2 = 64 - 2m_3 - 3m_4$ thay vào tổng tần số được $m_3 + 2m_4 = 24 + m_1$. Khi đó:
+\[
+m_2 + 4m_3 + 9m_4 = 64 + 2(m_3 + 2m_4) + 2m_4 = 112 + 2m_1 + 2m_4 \ge 112 + 2 + 2 = 116.
+\]
+Dấu bằng đạt khi $m_1 = 1,\; m_4 = 1,\; m_3 = 23,\; m_2 = 15$, suy ra $s^2_{\min} = 100\left(\dfrac{116}{40} - 2{,}56\right) = 34$.
+
+\textbf{Câu 21 -- Đáp số: $40$} \textit{(với $\frac{p}{q} = \frac{7}{33}$).} \\
+Đánh số $12$ đỉnh theo vòng tròn từ $1$ đến $12$. Số cách chọn $4$ đỉnh không có $2$ đỉnh nào kề nhau:
+\begin{itemize}
+    \item TH1: Chọn đỉnh $1$ (loại $2$ và $12$), cần chọn $3$ đỉnh trong $9$ đỉnh còn lại $\{3, \dots, 11\}$ không kề nhau: có $C_{9 - 3 + 1}^3 = C_7^3 = 35$ cách.
+    \item TH2: Không chọn đỉnh $1$, cần chọn $4$ đỉnh trong $11$ đỉnh $\{2, \dots, 12\}$ không kề nhau: có $C_{11 - 4 + 1}^4 = C_8^4 = 70$ cách.
+\end{itemize}
+Tổng số cách chọn thuận lợi là $35 + 70 = 105$, không gian mẫu $C_{12}^4 = 495$. Xác suất là $\dfrac{105}{495} = \dfrac{7}{33} \Rightarrow p + q = 40$.
+
+\textbf{Câu 22 -- Đáp số: $50{,}3$.} \\
+Gọi $x$ ($0 < x < 12$) là chiều cao và $r$ là bán kính đáy của khối trụ. Mặt phẳng chứa đáy trên của khối trụ cắt hình chóp theo thiết diện là hình vuông có cạnh $a(x) = 6\left(1 - \dfrac{x}{12}\right) = 6 - \dfrac{x}{2}$. Vì đường tròn đáy trên tiếp xúc với $4$ mặt bên nên nó nội tiếp hình vuông thiết diện, suy ra $r = \dfrac{a(x)}{2} = 3 - \dfrac{x}{4}$.
+Thể tích khối trụ là $V(x) = \pi r^2 x = \pi\left(3 - \dfrac{x}{4}\right)^2 x$. Ta có $V'(x) = \pi\left(3 - \dfrac{x}{4}\right)\left(3 - \dfrac{3x}{4}\right) = 0 \Leftrightarrow x = 4 \in (0; 12)$. Vậy $V_{\max} = V(4) = 16\pi \approx 50{,}3\text{ cm}^3$.
+
+\end{document}

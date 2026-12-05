@@ -12,6 +12,7 @@
 \setlist[itemize]{label=-}
 \usepackage{xcolor}
 \usepackage{tikz-3dplot}
+\usetikzlibrary{angles,quotes}
 \usepackage{hyperref}
 \definecolor{primary}{RGB}{6, 117, 202}
 \definecolor{accent}{RGB}{160, 45, 45}
@@ -234,21 +235,111 @@ Phương sai của mẫu số liệu ghép nhóm trên bằng\\
 \section*{\color{primary} PHẦN III. TRẢ LỜI NGẮN}
 \textit{Trả lời từ câu 17 đến câu 22. Với những câu hỏi có đáp án là số thập phân, không làm tròn các bước trung gian, chỉ làm tròn kết quả cuối cùng theo yêu cầu.}
 
-\textbf{Câu 17.} Cho ba số thực không âm $x, y, z$ thỏa mãn $x + y + z = 2026$. Tìm giá trị lớn nhất của biểu thức
-\[
-P = \frac{xy + y^2z + z^3x}{2026^4}
-\]
-(làm tròn kết quả đến hàng phần trăm).
+\noindent
+\begin{minipage}[t]{0.63\linewidth}
+\vspace{0pt}
+\textbf{Câu 17.} Người ta thiết kế khu bảo tồn thủy sinh dạng tứ giác lồi $ABCD$ bao quanh phần mặt nước là tứ giác lồi $A'B'C'D'$ có diện tích $80\text{ m}^2$, sao cho các cạnh $AB, BC, CD, DA$ lần lượt song song với $A'B', B'C', C'D', D'A'$. Khoảng cách giữa $A'B'$ và $AB$, giữa $B'C'$ và $BC$, giữa $C'D'$ và $CD$, giữa $D'A'$ và $DA$ lần lượt là $2\text{ m}$, $3\text{ m}$, $2\text{ m}$, $2\text{ m}$. Biết $\widehat{A'}=60^\circ$, $\widehat{B'}=120^\circ$, $\widehat{C'}=\widehat{D'}=90^\circ$, tính diện tích nhỏ nhất của phần đường đi xung quanh (làm tròn đến hàng đơn vị).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\linewidth}
+\vspace{0pt}
+\centering
+\resizebox{0.95\linewidth}{!}{%
+\begin{tikzpicture}[
+      >=stealth,
+      line cap=round,
+      line join=round,
+      font=\small,
+      dim/.style={<->, thin, black},
+      tick/.style={thin, black},
+      scale=0.75
+      ]
+      
+      \pgfmathsetmacro{\h}{3.2}
+      \pgfmathsetmacro{\dx}{\h/sqrt(3)} % = 1.8475
+      \coordinate (C1) at (0, 0);
+      \coordinate (D1) at (0, \h);
+      \coordinate (B1) at (-3.6, 0);
+      \coordinate (A1) at ({-3.6 - \dx}, \h);
+      
+      \pgfmathsetmacro{\s}{0.45}
+      \pgfmathsetmacro{\done}{2*\s}
+      \pgfmathsetmacro{\dtwo}{3*\s}
+      \pgfmathsetmacro{\dthree}{2*\s}
+      \pgfmathsetmacro{\dfour}{2*\s}
+      
+      \coordinate (C) at (\dthree, -\dtwo);
+      \coordinate (D) at (\dthree, {\h + \dfour});
+      
+      \pgfmathsetmacro{\yB}{-\dtwo}
+      \pgfmathsetmacro{\xB}{-3.6 - (\yB + 2*\done)/sqrt(3)}
+      \coordinate (B) at (\xB, \yB);
+      
+      \pgfmathsetmacro{\yA}{\h + \dfour}
+      \pgfmathsetmacro{\xA}{-3.6 - (\yA + 2*\done)/sqrt(3)}
+      \coordinate (A) at (\xA, \yA);
+      
+      \fill[gray!28, even odd rule] 
+      (A) -- (B) -- (C) -- (D) -- cycle
+      (A1) -- (B1) -- (C1) -- (D1) -- cycle;
+      
+      \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+      \draw[thick] (A1) -- (B1) -- (C1) -- (D1) -- cycle;
+      
+      \pic[draw, angle radius=2.5mm] {right angle = B--C--D};
+      \pic[draw, angle radius=2.5mm] {right angle = C--D--A};
+      \pic[draw, angle radius=2.2mm] {right angle = B1--C1--D1};
+      \pic[draw, angle radius=2.2mm] {right angle = C1--D1--A1};
+      
+      \pic[draw, angle radius=4.5mm, angle eccentricity=1.55, pic text={$60^\circ$}] {angle = B--A--D};
+      \pic[draw, angle radius=4mm, angle eccentricity=1.6, pic text={$60^\circ$}] {angle = B1--A1--D1};
+      \pic[draw, angle radius=4.5mm, angle eccentricity=1.45, pic text={$120^\circ$}] {angle = C--B--A};
+      \pic[draw, angle radius=4mm, angle eccentricity=1.5, pic text={$120^\circ$}] {angle = C1--B1--A1};
+      
+      \coordinate (M4_in) at (-1.8, \h);
+      \coordinate (M4_out) at (-1.8, {\h + \dfour});
+      \draw[dim] (M4_in) -- node[right=1pt] {$2$} (M4_out);
+      
+      \coordinate (M2_in) at (-1.8, 0);
+      \coordinate (M2_out) at (-1.8, -\dtwo);
+      \draw[dim] (M2_in) -- node[right=1pt] {$3$} (M2_out);
+      
+      \coordinate (M3_in) at (0, {0.45*\h});
+      \coordinate (M3_out) at (\dthree, {0.45*\h});
+      \draw[dim] (M3_in) -- node[above=1pt] {$2$} (M3_out);
+      
+      \coordinate (M1_in) at ($(A1)!0.52!(B1)$);
+      \coordinate (M1_out) at ($(M1_in) + ({-0.5*sqrt(3)*\done}, {-0.5*\done})$);
+      \draw[dim] (M1_in) -- node[above left=-1pt] {$2$} (M1_out);
+      
+      \node[above left] at (A) {$A$};
+      \node[below left] at (B) {$B$};
+      \node[below right] at (C) {$C$};
+      \node[above right] at (D) {$D$};
+      
+      \node[above left=-1pt] at (A1) {$A'$};
+      \node[below left=-1pt] at (B1) {$B'$};
+      \node[below right=-1pt] at (C1) {$C'$};
+      \node[above right=-1pt] at (D1) {$D'$};
+      
+   \end{tikzpicture}%
+}
+\end{minipage}
 
 \textbf{Câu 18.} Cho dãy số $(u_n)$ xác định bởi $u_1 = 3$ và $u_{n+1} = \dfrac{2u_n - 1}{u_n + 1}$ với mọi số nguyên dương $n$. Tính giá trị biểu thức
 \[
 S = 30(u_1 + u_2 + u_3 + \dots + u_{2026}).
 \]
 
-
-\textbf{Câu 19.} Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $AB = 4\text{ cm}$ và cạnh bên $SA = 8\text{ cm}$. Một con kiến xuất phát từ đỉnh $A$, bò vòng quanh bốn mặt bên của hình chóp (lần lượt cắt các cạnh bên $SB, SC, SD$) rồi quay trở lại đúng đỉnh $A$. Tính độ dài ngắn nhất của quãng đường con kiến bò theo đơn vị $\text{cm}$ (làm tròn kết quả đến hàng phần mười).
-\begin{center}
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\vspace{0pt}
+\textbf{Câu 19.} Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $AB=4\text{ cm}$, cạnh bên $SA=8\text{ cm}$. Một con kiến xuất phát từ $A$, bò vòng quanh bốn mặt bên (lần lượt cắt $SB, SC, SD$) rồi quay lại $A$. Tính độ dài ngắn nhất của quãng đường con kiến bò (đơn vị cm, làm tròn đến hàng phần mười).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\vspace{0pt}
+\centering
 \tdplotsetmaincoords{65}{115}
+\resizebox{0.95\linewidth}{!}{%
 \begin{tikzpicture}[tdplot_main_coords, >=stealth, line join=round, line cap=round]
    \pgfmathsetmacro{\a}{2.0}
    \pgfmathsetmacro{\h}{3.2}
@@ -281,12 +372,20 @@ S = 30(u_1 + u_2 + u_3 + \dots + u_{2026}).
    \fill[accent]  (P) circle (1.2pt);
    \fill[accent]  (Q) circle (1.2pt);
    \fill[accent]  (R) circle (1.2pt);
-\end{tikzpicture}
-\end{center}
+\end{tikzpicture}%
+}
+\end{minipage}
 
-\textbf{Câu 20.} Cho một khối chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $6\text{ cm}$ và chiều cao bằng $12\text{ cm}$. Người ta cắt từ khối chóp này một khối trụ có một đáy nằm trên mặt phẳng đáy $(ABCD)$ và đường tròn đáy còn lại tiếp xúc với tất cả bốn mặt bên của hình chóp. Tính thể tích lớn nhất của khối trụ đó theo đơn vị $\text{cm}^3$ (làm tròn kết quả đến hàng phần mười).
-\begin{center}
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\vspace{0pt}
+\textbf{Câu 20.} Cho khối chóp tứ giác đều $S.ABCD$ có cạnh đáy $6\text{ cm}$, chiều cao $12\text{ cm}$. Cắt từ khối chóp một khối trụ có một đáy nằm trên mặt phẳng đáy $(ABCD)$, đường tròn đáy còn lại tiếp xúc với cả bốn mặt bên. Tính thể tích lớn nhất của khối trụ ($\text{cm}^3$, làm tròn đến hàng phần mười).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\vspace{0pt}
+\centering
 \tdplotsetmaincoords{65}{115}
+\resizebox{0.95\linewidth}{!}{%
 \begin{tikzpicture}[tdplot_main_coords, >=stealth, line join=round, line cap=round]
    \pgfmathsetmacro{\a}{1.05}
    \pgfmathsetmacro{\H}{4.0}
@@ -343,19 +442,22 @@ S = 30(u_1 + u_2 + u_3 + \dots + u_{2026}).
    \fill[primary] (C) circle (1.2pt) node[below right=1pt, black] {$C$};
    \fill[muted]   (D) circle (1.1pt) node[above left=1pt, black] {$D$};
    \fill[muted]   (O) circle (1.0pt) node[below=1pt, font=\scriptsize, black] {$O$};
-\end{tikzpicture}
-\end{center}
+\end{tikzpicture}%
+}
+\end{minipage}
 
 \textbf{Câu 21.} Chọn ngẫu nhiên một tập con $A$ gồm đúng $6$ phần tử của tập hợp $X = \{1; 2; 3; \dots; 18\}$. Biết xác suất để tổng tất cả các phần tử của tập hợp $A$ chia hết cho $6$ là phân số tối giản $\dfrac{p}{q}$ (với $p, q \in \mathbb{N}^*$), hãy tính giá trị của biểu thức $p + q$.
 
-\textbf{Câu 22.} Trên mặt phẳng tọa độ $Oxy$ (đơn vị trên mỗi trục là kilômét), hai nhà máy điện gió đặt tại $A(2; 0)$ và $B(0; 6)$ cần truyền tải điện năng đến hai trạm biến áp đặt tại $C(20; 18)$ và $D(18; 8)$. Để tiết kiệm chi phí xây dựng hành lang tuyến, kỹ sư thiết kế hệ thống truyền tải gồm hai trạm trung chuyển $M$ và $N$ (đặt tùy ý trên mặt phẳng) theo sơ đồ:
+\textbf{Câu 22.} Trên mặt phẳng tọa độ $Oxy$ (đơn vị km), hai nhà máy điện gió tại $A(2;0)$, $B(0;6)$ cần truyền điện đến hai trạm biến áp $C(20;18)$, $D(18;8)$. Kỹ sư thiết kế hệ thống gồm hai trạm trung chuyển $M,N$ (tùy ý) theo sơ đồ:
 \begin{itemize}
-   \item Hai tuyến cáp nhánh đơn $AM$ và $BM$ gom điện từ hai nhà máy $A, B$ về trạm gom $M$;
-   \item Một tuyến cáp trục chính công suất kép $MN$ truyền toàn bộ công suất từ $M$ đến trạm phân phối $N$;
-   \item Hai tuyến cáp nhánh đơn $NC$ và $ND$ cấp điện từ $N$ đến hai trạm biến áp $C, D$.
+   \item $AM, BM$: tuyến nhánh đơn gom điện từ $A,B$ về $M$;
+   \item $MN$: tuyến trục chính công suất kép từ $M$ đến $N$;
+   \item $NC, ND$: tuyến nhánh đơn cấp điện từ $N$ đến $C,D$.
 \end{itemize}
-Nhờ dùng chung kết cấu trụ và hành lang tuyến, chi phí thi công mỗi kilômét tuyến nhánh đơn ($AM, BM, NC, ND$) là $5$ tỉ đồng, còn chi phí thi công mỗi kilômét tuyến trục chính công suất kép ($MN$) là $8$ tỉ đồng. Bỏ qua chi phí xây dựng hai trạm $M, N$, hãy tìm tổng chi phí thi công nhỏ nhất (đơn vị: tỉ đồng) của toàn bộ hệ thống đường dây (làm tròn đến hàng đơn vị).
+Chi phí mỗi km tuyến nhánh đơn là $5$ tỉ đồng, tuyến trục chính là $8$ tỉ đồng. Bỏ qua chi phí hai trạm $M,N$, tìm tổng chi phí thi công nhỏ nhất (tỉ đồng, làm tròn đến hàng đơn vị).
+
 \begin{center}
+\resizebox{0.68\linewidth}{!}{%
 \begin{tikzpicture}[scale=0.31, >=stealth, line join=round, line cap=round]
    % Hệ trục tọa độ Oxy
    \draw[muted, thin, ->] (-1.5, 0) -- (22.5, 0) node[right, black] {$x$};
@@ -380,7 +482,8 @@ Nhờ dùng chung kết cấu trụ và hành lang tuyến, chi phí thi công m
    \fill[primary] (D) circle (4.5pt) node[below right=1pt, font=\small, black] {$D(18; 8)$};
    \fill[accent]  (M) circle (4.8pt) node[below=2pt, font=\small, black] {$M$};
    \fill[accent]  (N) circle (4.8pt) node[above left=1pt, font=\small, black] {$N$};
-\end{tikzpicture}
+\end{tikzpicture}%
+}
 \end{center}
 
 \begin{center}
@@ -468,23 +571,48 @@ $s^2 = \dfrac{5\cdot 5^2 + 10\cdot 15^2 + 15\cdot 25^2 + 10\cdot 35^2}{40} - 22{
 
 \subsection*{\color{primary} Phần III.}
 
-\textbf{Câu 17 -- Đáp số: $0{,}11$} \textit{(với $\max P = \dfrac{27}{256}$).} \\
-Đặt $S = 2026$ và $Q = xy + y^2z + z^3x$ với $x, y, z \ge 0,\; x + y + z = S$. Xét hai trường hợp theo $z$:
-\begin{itemize}
-    \item \textbf{TH1: $z \ge 45$.} Vì $z > 1$ và $y \le x + y = S - z$, ta có $x + yz = (S - z) + y(z - 1) \le z(S - z)$. Mặt khác $z^3 - z(S - z) = z(z^2 + z - 2026) \ge 45(45^2 + 45 - 2026) = 1980 > 0$, nên $z^3 - x - yz > 0$. Suy ra:
-    \[
-    Q = z^3(x + y) - y(z^3 - x - yz) \le z^3(S - z).
-    \]
-    Xét $g(z) = z^3(S - z)$ trên $[0; S]$ có $g'(z) = z^2(3S - 4z) = 0 \Leftrightarrow z = \dfrac{3S}{4}$ (hoặc $z = 0$), suy ra
-    \[
-    g(z) \le g\!\left(\frac{3S}{4}\right) = \frac{27}{256}S^4.
-    \]
-    \item \textbf{TH2: $0 \le z < 45$.} Vì $x, y \le S$ và $45^2 = 2025 < S$, ta có $xy \le S^2$, $y^2z < 45S^2$, $z^3x < 45^3 S < 45S^2$, nên
-    \[
-    Q < 91S^2 < \frac{27}{256}S^4 \quad \left(\text{do } \frac{27}{256}S^2 > \frac{1}{10}\cdot 2000^2 = 400\,000 > 91\right).
-    \]
-\end{itemize}
-Từ cả hai trường hợp suy ra $P = \dfrac{Q}{S^4} \le \dfrac{27}{256} = 0{,}10546875 \approx 0{,}11$. Dấu bằng xảy ra khi và chỉ khi $y = 0,\; x = \dfrac{2026}{4} = 506{,}5,\; z = \dfrac{3\cdot 2026}{4} = 1519{,}5$.
+\textbf{Câu 17 -- Đáp số: $100$ (m$^2$).}
+
+Đặt $x = A'B'$, $y = B'C'$ ($x, y > 0$). Vì $\widehat{C'} = \widehat{D'} = 90^\circ$ và $\widehat{A'} = 60^\circ$, tứ giác $A'B'C'D'$ là hình thang vuông, nên
+\[
+C'D' = \frac{\sqrt{3}}{2}x, \qquad D'A' = y + \frac{x}{2}.
+\]
+Diện tích phần mặt nước là
+\[
+80 = S_{A'B'C'D'} = \frac{1}{2}\left(2y + \frac{x}{2}\right)\frac{\sqrt{3}}{2}x = \frac{\sqrt{3}}{8}x(x + 4y)
+\Longrightarrow y = \frac{160}{\sqrt{3}\,x} - \frac{x}{4}. \tag{1}
+\]
+
+Tứ giác $ABCD$ cũng là hình thang vuông tại $C, D$ với $\widehat{A} = 60^\circ$. Hai đáy $BC, DA$ cách $B'C', D'A'$ lần lượt $3$ m và $2$ m, nên
+\[
+CD = C'D' + 5 = \frac{\sqrt{3}}{2}x + 5.
+\]
+Hai khoảng cách từ $A'$ xuống $AB$ và $AD$ đều bằng $2$ m, nên $AA'$ là tia phân giác của $\widehat{DAB} = 60^\circ$; do đó đoạn tăng thêm trên $AD$ là $2 + 2\cot 30^\circ = 2 + 2\sqrt{3}$, suy ra
+\[
+DA = D'A' + 2 + 2\sqrt{3} = y + \frac{x}{2} + 2 + 2\sqrt{3}.
+\]
+Trong hình thang $ABCD$, $DA - BC = CD\cot 60^\circ = \dfrac{CD}{\sqrt{3}}$, nên
+\[
+BC = DA - \frac{CD}{\sqrt{3}} = y + 2 + \frac{\sqrt{3}}{3}, \qquad
+BC + DA = 2y + \frac{x}{2} + 4 + \frac{7\sqrt{3}}{3}.
+\]
+
+Khai triển $S_{ABCD} = \dfrac{1}{2}(BC + DA)\cdot CD$ và trừ đi $S_{A'B'C'D'}$, diện tích phần đường đi xung quanh là
+\[
+\mathcal{D} = (3 + \sqrt{3})x + 5y + 10 + \frac{35\sqrt{3}}{6}.
+\]
+Thay (1) vào và rút gọn:
+\[
+\mathcal{D}(x) = \left(\frac{7}{4} + \sqrt{3}\right)x + \frac{800\sqrt{3}}{3x} + 10 + \frac{35\sqrt{3}}{6}.
+\]
+Theo bất đẳng thức Cô-si, $\mathcal{D}(x)$ nhỏ nhất khi $\left(\dfrac{7}{4} + \sqrt{3}\right)x = \dfrac{800\sqrt{3}}{3x}$, tức là
+\[
+x^2 = \frac{3200\sqrt{3}}{21 + 12\sqrt{3}} \Longrightarrow x \approx 11{,}517
+\]
+(khi đó $y \approx 5{,}14 > 0$). Vậy
+\[
+\mathcal{D}_{\min} = 2\sqrt{\left(\frac{7}{4} + \sqrt{3}\right)\cdot\frac{800\sqrt{3}}{3}} + 10 + \frac{35\sqrt{3}}{6} \approx 100{,}3106 \approx 100\ \text{m}^2.
+\]
 
 \textbf{Câu 18 -- Đáp số: $6388$.} \\
 Tính trực tiếp các số hạng đầu tiên của dãy số $(u_n)$:

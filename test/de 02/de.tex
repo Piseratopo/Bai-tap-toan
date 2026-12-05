@@ -1,0 +1,493 @@
+\documentclass[a4paper]{article}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, vietnamese]{babel}
+\setmainfont{Times New Roman}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{xcolor}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{angles,quotes}
+\usepackage{hyperref}
+\definecolor{primary}{RGB}{6, 117, 202}
+\definecolor{accent}{RGB}{160, 45, 45}
+\definecolor{muted}{RGB}{90, 95, 105}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+
+\begin{center}
+   {\Large \bfseries \color{primary} ĐỀ THI MẪU KIỂM TRA CUỐI HỌC KÌ I -- MÔN TOÁN 12} \\[6pt]
+   {\bfseries \color{muted} Đề số 02}
+\end{center}
+
+\vspace{2pt}
+
+% ==================== PHẦN I ====================
+\section*{\color{primary} PHẦN I. TRẮC NGHIỆM}
+\textit{Trả lời từ câu 1 đến câu 12. Ở mỗi câu, chỉ chọn một đáp án đúng nhất trong các đáp án A, B, C, D.}
+
+\textbf{Câu 1.} Số giá trị nguyên của tham số $m$ để đường thẳng $y = m$ cắt đồ thị hàm số $y = x^3 - 3x + 1$ tại ba điểm phân biệt là\\
+\textbf{A.} $2$. \hfill \textbf{B.} $3$. \hfill \textbf{C.} $4$. \hfill \textbf{D.} $5$.
+
+\textbf{Câu 2.} Trong không gian $Oxyz$, cho hai vectơ $\vec{a} = (1; -2; 2)$ và $\vec{b} = (2; 1; -2)$. Côsin của góc giữa hai vectơ $\vec{a}$ và $\vec{b}$ bằng\\
+\textbf{A.} $-\dfrac{4}{9}$. \hfill \textbf{B.} $-\dfrac{2}{9}$. \hfill \textbf{C.} $\dfrac{2}{9}$. \hfill \textbf{D.} $\dfrac{4}{9}$.
+
+\textbf{Câu 3.} Cho hàm số $y = f(x)$ xác định trên $\mathbb{R}\setminus\{1\}$ và có bảng biến thiên như sau:
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+    % Khung bảng
+    \draw (0,0) rectangle (8.1,3.3);
+    \draw (1.4,0) -- (1.4,3.3);
+    \draw (0,2.6) -- (8.1,2.6);
+    \draw (0,1.9) -- (8.1,1.9);
+    % Hàng x
+    \node at (0.7,2.95) {$x$};
+    \node at (1.9,2.95) {$-\infty$};
+    \node at (3.7,2.95) {$0$};
+    \node at (5.6,2.95) {$1$};
+    \node at (7.5,2.95) {$+\infty$};
+    % Vạch kép tại x = 1
+    \draw[double, double distance=2pt] (5.6,0) -- (5.6,2.6);
+    % Hàng f'(x)
+    \node at (0.7,2.25) {$f'(x)$};
+    \node at (2.8,2.25) {$+$};
+    \node at (3.7,2.25) {$0$};
+    \node at (4.65,2.25) {$-$};
+    \node at (6.55,2.25) {$-$};
+    % Hàng f(x)
+    \node at (0.7,0.95) {$f(x)$};
+    \node (A) at (1.9,0.85) {$2$};
+    \node (B) at (3.7,1.45) {$4$};
+    \node (C) at (5.15,0.28) {$-\infty$};
+    \node (D) at (5.95,1.6) {$5$};
+    \node (E) at (7.5,0.55) {$-1$};
+    % Mũi tên biến thiên
+    \draw[->] (A) -- (B);
+    \draw[->] (B) -- (C);
+    \draw[->] (D) -- (E);
+\end{tikzpicture}
+\end{center}
+Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y = f(x)$ là\\
+\textbf{A.} $1$. \hfill \textbf{B.} $2$. \hfill \textbf{C.} $3$. \hfill \textbf{D.} $4$.
+
+\textbf{Câu 4.} Trong không gian $Oxyz$, cho hai điểm $A(1; 2; -1)$ và $B(3; 0; 3)$. Tọa độ điểm $M$ thuộc trục $Ox$ sao cho $MA = MB$ là\\
+\textbf{A.} $M(2; 0; 0)$. \hfill \textbf{B.} $M(1; 0; 0)$. \hfill \textbf{C.} $M(-3; 0; 0)$. \hfill \textbf{D.} $M(3; 0; 0)$.
+
+\textbf{Câu 5.} Điểm kiểm tra môn Toán của $50$ học sinh được thống kê trong bảng ghép nhóm sau:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Khoảng điểm} & $[4; 5)$ & $[5; 6)$ & $[6; 7)$ & $[7; 8)$ & $[8; 9)$ \\
+\midrule
+\textbf{Số học sinh} & $5$ & $12$ & $18$ & $10$ & $5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Tứ phân vị thứ nhất $Q_1$ của mẫu số liệu ghép nhóm trên thuộc nhóm \\
+\textbf{A.} $[4; 5)$. \hfill \textbf{B.} $[5; 6)$. \hfill \textbf{C.} $[6; 7)$. \hfill \textbf{D.} $[7; 8)$.
+
+\textbf{Câu 6.} Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = x^4 - 2x^2 + 3$ trên đoạn $[0; 2]$. Giá trị của biểu thức $M + 2m$ bằng\\
+\textbf{A.} $11$. \hfill \textbf{B.} $13$. \hfill \textbf{C.} $15$. \hfill \textbf{D.} $17$.
+
+\textbf{Câu 7.} Cho tứ diện $ABCD$. Gọi $M$ và $N$ lần lượt là trung điểm của hai cạnh $AB$ và $CD$. Khẳng định nào dưới đây đúng?
+\begin{center}
+\tdplotsetmaincoords{65}{115}
+\begin{tikzpicture}[tdplot_main_coords, >=stealth, line join=round, line cap=round]
+   % Đỉnh tứ diện ABCD (BD khuất ở phía sau)
+   \coordinate (A) at (0.9, 0.1, 2.3);
+   \coordinate (B) at (1.7, -0.4, 0);
+   \coordinate (C) at (2.3, 1.3, 0);
+   \coordinate (D) at (-0.4, 2.2, 0);
+   % Trung điểm M của AB và N của CD
+   \coordinate (M) at (1.3, -0.15, 1.15);
+   \coordinate (N) at (0.95, 1.75, 0);
+   % Cạnh khuất
+   \draw[muted!85, thin, dashed] (B) -- (D);
+   % Cạnh nhìn thấy
+   \draw[primary, thick] (B) -- (C) -- (D);
+   \draw[primary, thick] (A) -- (B) (A) -- (C) (A) -- (D);
+   % Vectơ MN đi qua bên trong tứ diện
+   \draw[accent, very thick, dashed, ->] (M) -- (N);
+   % Đánh dấu đỉnh và trung điểm
+   \fill[primary] (A) circle (1.2pt) node[above=2pt, black] {$A$};
+   \fill[primary] (B) circle (1.2pt) node[below left=1pt, black] {$B$};
+   \fill[primary] (C) circle (1.2pt) node[below=2pt, black] {$C$};
+   \fill[primary] (D) circle (1.2pt) node[right=2pt, black] {$D$};
+   \fill[accent]  (M) circle (1.3pt) node[above left=1pt, black] {$M$};
+   \fill[accent]  (N) circle (1.3pt) node[below right=1pt, black] {$N$};
+\end{tikzpicture}
+\end{center}
+\textbf{A.} $\overrightarrow{MN} = \overrightarrow{AC} + \overrightarrow{BD}$. \hfill \textbf{B.} $\overrightarrow{MN} = \dfrac{1}{2}(\overrightarrow{AC} - \overrightarrow{BD})$.\\
+\textbf{C.} $\overrightarrow{MN} = \dfrac{1}{2}(\overrightarrow{AD} - \overrightarrow{BC})$. \hfill \textbf{D.} $\overrightarrow{MN} = \dfrac{1}{2}(\overrightarrow{AC} + \overrightarrow{BD})$.
+
+\textbf{Câu 8.} Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y = \dfrac{1}{3}x^3 - mx^2 + (2m + 3)x - 1$ đồng biến trên $\mathbb{R}$?\\
+\textbf{A.} $3$. \hfill \textbf{B.} $4$. \hfill \textbf{C.} $5$. \hfill \textbf{D.} $6$.
+
+\textbf{Câu 9.} Đường tiệm cận xiên của đồ thị hàm số $y = \dfrac{2x^2 - 3x + 5}{x + 1}$ đi qua điểm \\
+\textbf{A.} $(0; 5)$. \hfill \textbf{B.} $(1; 3)$. \hfill \textbf{C.} $(2; 1)$. \hfill \textbf{D.} $(3; 1)$.
+
+\textbf{Câu 10.} Thời gian di chuyển từ nhà đến trường (đơn vị: phút) của $40$ học sinh lớp 12A được thống kê trong bảng ghép nhóm sau:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Thời gian (phút)} & $[0; 10)$ & $[10; 20)$ & $[20; 30)$ & $[30; 40)$ \\
+\midrule
+\textbf{Số học sinh} & $5$ & $10$ & $15$ & $10$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Phương sai của mẫu số liệu ghép nhóm trên bằng\\
+\textbf{A.} $87{,}50$. \hfill \textbf{B.} $90{,}25$. \hfill \textbf{C.} $93{,}75$. \hfill \textbf{D.} $96{,}25$.
+
+\textbf{Câu 11.} Cho tứ diện đều $ABCD$ có độ dài mỗi cạnh bằng $a$. Gọi $M$ là trung điểm của cạnh $CD$. Tích vô hướng $\overrightarrow{AB}\cdot\overrightarrow{AM}$ bằng
+\begin{center}
+\tdplotsetmaincoords{65}{115}
+\begin{tikzpicture}[tdplot_main_coords, >=stealth, line join=round, line cap=round]
+   \pgfmathsetmacro{\L}{2.6}
+   \pgfmathsetmacro{\R}{\L/sqrt(3)}
+   \pgfmathsetmacro{\H}{\L*sqrt(2/3)}
+   % Tứ diện đều ABCD cạnh L (BD khuất ở phía sau)
+   \coordinate (A) at (0, 0, \H);
+   \coordinate (B) at ({\R*cos(260)}, {\R*sin(260)}, 0);
+   \coordinate (C) at ({\R*cos(20)}, {\R*sin(20)}, 0);
+   \coordinate (D) at ({\R*cos(140)}, {\R*sin(140)}, 0);
+   % Trung điểm M của CD
+   \coordinate (M) at ({0.5*\R*(cos(20)+cos(140))}, {0.5*\R*(sin(20)+sin(140))}, 0);
+   % Cạnh khuất
+   \draw[muted!85, thin, dashed] (B) -- (D);
+   % Cạnh nhìn thấy
+   \draw[primary, thick] (B) -- (C) -- (D);
+   \draw[primary, thick] (A) -- (C) (A) -- (D);
+   % Hai vectơ AB và AM nằm trên hai mặt trước
+   \draw[accent, very thick, ->] (A) -- (B);
+   \draw[accent, very thick, ->] (A) -- (M);
+   % Đánh dấu đỉnh và trung điểm
+   \fill[primary] (A) circle (1.2pt) node[above=2pt, black] {$A$};
+   \fill[primary] (B) circle (1.2pt) node[left=2pt, black] {$B$};
+   \fill[primary] (C) circle (1.2pt) node[below=2pt, black] {$C$};
+   \fill[primary] (D) circle (1.2pt) node[right=2pt, black] {$D$};
+   \fill[accent]  (M) circle (1.3pt) node[below right=1pt, black] {$M$};
+\end{tikzpicture}
+\end{center}
+\textbf{A.} $\dfrac{a^2}{4}$. \hfill \textbf{B.} $\dfrac{a^2}{2}$. \hfill \textbf{C.} $\dfrac{a^2\sqrt{3}}{2}$. \hfill \textbf{D.} $a^2$.
+
+\textbf{Câu 12.} Hàm số $y = x\ln x$ (với $x > 0$) đạt cực tiểu tại điểm \\
+\textbf{A.} $x = \dfrac{1}{e^2}$. \hfill \textbf{B.} $x = \dfrac{1}{e}$. \hfill \textbf{C.} $x = 1$. \hfill \textbf{D.} $x = e$.
+
+\vspace{6pt}
+
+% ==================== PHẦN II ====================
+\section*{\color{primary} PHẦN II. ĐÚNG/SAI}
+\textit{Trả lời từ câu 13 đến câu 16. Ở mỗi câu, xác định mệnh đề được đưa ra ở mỗi ý a), b), c), d) là đúng hoặc sai.}
+
+\textbf{Câu 13.} Cho hàm số $y = f(x) = x^3 - 3mx^2 + 3(m^2 - 1)x + 1$ (với $m$ là tham số thực).
+\begin{enumerate}[label=\alph*)]
+    \item Với mọi giá trị thực của $m$, hàm số luôn có hai điểm cực trị và khoảng cách giữa hai điểm cực trị của đồ thị hàm số không phụ thuộc vào $m$.
+    \item Hàm số đồng biến trên khoảng $(1; 3)$ khi và chỉ khi $m \ge 4$.
+    \item Tâm đối xứng của đồ thị hàm số luôn nằm trên đường cong cố định $y = x^3 - 3x + 1$.
+    \item Có đúng $2$ giá trị nguyên của tham số $m$ để hàm số $g(x) = f(|x|)$ có đúng $5$ điểm cực trị.
+\end{enumerate}
+
+\textbf{Câu 14.} Một chất điểm chuyển động trên trục $Ox$ với tọa độ vị trí (đơn vị: mét) tại thời điểm $t$ giây ($0 \le t \le 6$) được cho bởi công thức $s(t) = t^3 - 6t^2 + 9t + 2$.
+\begin{enumerate}[label=\alph*)]
+    \item Trong $6$ giây đầu tiên, chất điểm đổi chiều chuyển động đúng $2$ lần.
+    \item Tốc độ lớn nhất của chất điểm trong khoảng thời gian $t \in [0; 4]$ bằng $9\text{ m/s}$.
+    \item Quãng đường chất điểm đi được trong $4$ giây đầu tiên bằng $4\text{ m}$.
+    \item Trong khoảng thời gian từ giây thứ $1$ đến giây thứ $2$, chất điểm chuyển động chậm dần.
+\end{enumerate}
+
+\textbf{Câu 15.} Trong không gian $Oxyz$, cho hình chóp tứ giác đều $S.ABCD$ có tâm đáy trùng với gốc tọa độ $O(0; 0; 0)$, các đỉnh có tọa độ là $A(-3; -3; 0)$, $B(3; -3; 0)$, $C(3; 3; 0)$, $D(-3; 3; 0)$ và $S(0; 0; 4)$.
+\begin{enumerate}[label=\alph*)]
+    \item Độ dài cạnh bên $SA$ của hình chóp bằng $\sqrt{34}$.
+    \item Gọi $H$ là hình chiếu vuông góc của $B$ lên đường thẳng $SC$. Khi đó $\cos\widehat{BHD} = \dfrac{9}{25}$.
+    \item Điểm $K$ nằm trên trục $Oz$ và cách đều hai điểm $A, S$ có cao độ bằng $\dfrac{1}{4}$.
+    \item Với điểm $E$ di động trên đoạn thẳng $BC$, giá trị nhỏ nhất của biểu thức $T = EA^2 + ES^2$ bằng $53$.
+\end{enumerate}
+
+\textbf{Câu 16.} Thống kê doanh thu theo ngày (đơn vị: triệu đồng) trong $40$ ngày của một cửa hàng, người ta thu được mẫu số liệu ghép nhóm sau (với $a, b \in \mathbb{N}^*$):
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Doanh thu (triệu đồng)} & $[10; 14)$ & $[14; 18)$ & $[18; 22)$ & $[22; 26)$ & $[26; 30)$ \\
+\midrule
+\textbf{Số ngày} & $4$ & $a$ & $14$ & $b$ & $4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=\alph*)]
+    \item Khoảng biến thiên của mẫu số liệu ghép nhóm là $20$ triệu đồng.
+    \item Nếu trung vị của mẫu số liệu ghép nhóm là $M_e = 20$ triệu đồng thì $a = b = 9$.
+    \item Nếu số trung bình của mẫu số liệu ghép nhóm là $\overline{x} = 20{,}2$ triệu đồng thì khoảng tứ phân vị của mẫu số liệu bằng $6{,}4$ triệu đồng.
+    \item Khi $a, b$ thay đổi (thỏa mãn $a, b \in \mathbb{N}^*$), giá trị nhỏ nhất của phương sai mẫu số liệu ghép nhóm bằng $17{,}44$.
+\end{enumerate}
+
+\vspace{6pt}
+
+% ==================== PHẦN III ====================
+\section*{\color{primary} PHẦN III. TRẢ LỜI NGẮN}
+\textit{Trả lời từ câu 17 đến câu 22. Với những câu hỏi có đáp án là số thập phân, không làm tròn các bước trung gian, chỉ làm tròn kết quả cuối cùng theo yêu cầu.}
+
+\noindent
+\begin{minipage}[t]{0.63\linewidth}
+\vspace{0pt}
+\textbf{Câu 17.} Người ta thiết kế khu bảo tồn thủy sinh dạng tứ giác lồi $ABCD$ bao quanh phần mặt nước là tứ giác lồi $A'B'C'D'$ có diện tích $80\text{ m}^2$, sao cho các cạnh $AB, BC, CD, DA$ lần lượt song song với $A'B', B'C', C'D', D'A'$. Khoảng cách giữa $A'B'$ và $AB$, giữa $B'C'$ và $BC$, giữa $C'D'$ và $CD$, giữa $D'A'$ và $DA$ lần lượt là $2\text{ m}$, $3\text{ m}$, $2\text{ m}$, $2\text{ m}$. Biết $\widehat{A'}=60^\circ$, $\widehat{B'}=120^\circ$, $\widehat{C'}=\widehat{D'}=90^\circ$, tính diện tích nhỏ nhất của phần đường đi xung quanh (làm tròn đến hàng đơn vị).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\linewidth}
+\vspace{0pt}
+\centering
+\resizebox{0.95\linewidth}{!}{%
+\begin{tikzpicture}[
+      >=stealth,
+      line cap=round,
+      line join=round,
+      font=\small,
+      dim/.style={<->, thin, black},
+      tick/.style={thin, black},
+      scale=0.75
+      ]
+      
+      \pgfmathsetmacro{\h}{3.2}
+      \pgfmathsetmacro{\dx}{\h/sqrt(3)} % = 1.8475
+      \coordinate (C1) at (0, 0);
+      \coordinate (D1) at (0, \h);
+      \coordinate (B1) at (-3.6, 0);
+      \coordinate (A1) at ({-3.6 - \dx}, \h);
+      
+      \pgfmathsetmacro{\s}{0.45}
+      \pgfmathsetmacro{\done}{2*\s}
+      \pgfmathsetmacro{\dtwo}{3*\s}
+      \pgfmathsetmacro{\dthree}{2*\s}
+      \pgfmathsetmacro{\dfour}{2*\s}
+      
+      \coordinate (C) at (\dthree, -\dtwo);
+      \coordinate (D) at (\dthree, {\h + \dfour});
+      
+      \pgfmathsetmacro{\yB}{-\dtwo}
+      \pgfmathsetmacro{\xB}{-3.6 - (\yB + 2*\done)/sqrt(3)}
+      \coordinate (B) at (\xB, \yB);
+      
+      \pgfmathsetmacro{\yA}{\h + \dfour}
+      \pgfmathsetmacro{\xA}{-3.6 - (\yA + 2*\done)/sqrt(3)}
+      \coordinate (A) at (\xA, \yA);
+      
+      \fill[gray!28, even odd rule] 
+      (A) -- (B) -- (C) -- (D) -- cycle
+      (A1) -- (B1) -- (C1) -- (D1) -- cycle;
+      
+      \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+      \draw[thick] (A1) -- (B1) -- (C1) -- (D1) -- cycle;
+      
+      \pic[draw, angle radius=2.5mm] {right angle = B--C--D};
+      \pic[draw, angle radius=2.5mm] {right angle = C--D--A};
+      \pic[draw, angle radius=2.2mm] {right angle = B1--C1--D1};
+      \pic[draw, angle radius=2.2mm] {right angle = C1--D1--A1};
+      
+      \pic[draw, angle radius=4.5mm, angle eccentricity=1.55, pic text={$60^\circ$}] {angle = B--A--D};
+      \pic[draw, angle radius=4mm, angle eccentricity=1.6, pic text={$60^\circ$}] {angle = B1--A1--D1};
+      \pic[draw, angle radius=4.5mm, angle eccentricity=1.45, pic text={$120^\circ$}] {angle = C--B--A};
+      \pic[draw, angle radius=4mm, angle eccentricity=1.5, pic text={$120^\circ$}] {angle = C1--B1--A1};
+      
+      \coordinate (M4_in) at (-1.8, \h);
+      \coordinate (M4_out) at (-1.8, {\h + \dfour});
+      \draw[dim] (M4_in) -- node[right=1pt] {$2$} (M4_out);
+      
+      \coordinate (M2_in) at (-1.8, 0);
+      \coordinate (M2_out) at (-1.8, -\dtwo);
+      \draw[dim] (M2_in) -- node[right=1pt] {$3$} (M2_out);
+      
+      \coordinate (M3_in) at (0, {0.45*\h});
+      \coordinate (M3_out) at (\dthree, {0.45*\h});
+      \draw[dim] (M3_in) -- node[above=1pt] {$2$} (M3_out);
+      
+      \coordinate (M1_in) at ($(A1)!0.52!(B1)$);
+      \coordinate (M1_out) at ($(M1_in) + ({-0.5*sqrt(3)*\done}, {-0.5*\done})$);
+      \draw[dim] (M1_in) -- node[above left=-1pt] {$2$} (M1_out);
+      
+      \node[above left] at (A) {$A$};
+      \node[below left] at (B) {$B$};
+      \node[below right] at (C) {$C$};
+      \node[above right] at (D) {$D$};
+      
+      \node[above left=-1pt] at (A1) {$A'$};
+      \node[below left=-1pt] at (B1) {$B'$};
+      \node[below right=-1pt] at (C1) {$C'$};
+      \node[above right=-1pt] at (D1) {$D'$};
+      
+   \end{tikzpicture}%
+}
+\end{minipage}
+
+\textbf{Câu 18.} Cho dãy số $(u_n)$ xác định bởi $u_1 = 3$ và $u_{n+1} = \dfrac{2u_n - 1}{u_n + 1}$ với mọi số nguyên dương $n$. Tính giá trị biểu thức
+\[
+S = 30(u_1 + u_2 + u_3 + \dots + u_{2026}).
+\]
+
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\vspace{0pt}
+\textbf{Câu 19.} Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $AB=4\text{ cm}$, cạnh bên $SA=8\text{ cm}$. Một con kiến xuất phát từ $A$, bò vòng quanh bốn mặt bên (lần lượt cắt $SB, SC, SD$) rồi quay lại $A$. Tính độ dài ngắn nhất của quãng đường con kiến bò (đơn vị cm, làm tròn đến hàng phần mười).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\vspace{0pt}
+\centering
+\tdplotsetmaincoords{65}{115}
+\resizebox{0.95\linewidth}{!}{%
+\begin{tikzpicture}[tdplot_main_coords, >=stealth, line join=round, line cap=round]
+   \pgfmathsetmacro{\a}{2.0}
+   \pgfmathsetmacro{\h}{3.2}
+   % Hình chóp tứ giác đều S.ABCD (D ở góc khuất phía sau)
+   \coordinate (D) at (0, 0, 0);
+   \coordinate (A) at (\a, 0, 0);
+   \coordinate (B) at (\a, \a, 0);
+   \coordinate (C) at (0, \a, 0);
+   \coordinate (S) at (\a/2, \a/2, \h);
+   % Các giao điểm trên SB, SC, SD của đường đi ngắn nhất
+   \coordinate (P) at ({0.5*\a + 0.607*0.5*\a}, {0.5*\a + 0.607*0.5*\a}, {0.393*\h});
+   \coordinate (Q) at ({0.5*\a - 0.531*0.5*\a}, {0.5*\a + 0.531*0.5*\a}, {0.469*\h});
+   \coordinate (R) at ({0.5*\a - 0.607*0.5*\a}, {0.5*\a - 0.607*0.5*\a}, {0.393*\h});
+   % Cạnh khuất của hình chóp
+   \draw[muted!85, thin, dashed] (D) -- (A) (D) -- (C) (S) -- (D);
+   % Cạnh nhìn thấy của hình chóp
+   \draw[primary, thick] (A) -- (B) -- (C);
+   \draw[primary, thick] (S) -- (A) (S) -- (B) (S) -- (C);
+   % Đường bò của con kiến (mặt trước nét liền, mặt sau nét đứt)
+   \draw[accent, very thick, ->] (A) -- (P);
+   \draw[accent, very thick, ->] (P) -- (Q);
+   \draw[accent, very thick, dashed, ->] (Q) -- (R);
+   \draw[accent, very thick, dashed, ->] (R) -- (A);
+   % Đánh dấu đỉnh
+   \fill[primary] (S) circle (1.2pt) node[above=2pt, black] {$S$};
+   \fill[primary] (A) circle (1.2pt) node[below left=1pt, black] {$A$};
+   \fill[primary] (B) circle (1.2pt) node[below=2pt, black] {$B$};
+   \fill[primary] (C) circle (1.2pt) node[below right=1pt, black] {$C$};
+   \fill[muted]   (D) circle (1.1pt) node[above left=1pt, black] {$D$};
+   \fill[accent]  (P) circle (1.2pt);
+   \fill[accent]  (Q) circle (1.2pt);
+   \fill[accent]  (R) circle (1.2pt);
+\end{tikzpicture}%
+}
+\end{minipage}
+
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\vspace{0pt}
+\textbf{Câu 20.} Cho khối chóp tứ giác đều $S.ABCD$ có cạnh đáy $6\text{ cm}$, chiều cao $12\text{ cm}$. Cắt từ khối chóp một khối trụ có một đáy nằm trên mặt phẳng đáy $(ABCD)$, đường tròn đáy còn lại tiếp xúc với cả bốn mặt bên. Tính thể tích lớn nhất của khối trụ ($\text{cm}^3$, làm tròn đến hàng phần mười).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\vspace{0pt}
+\centering
+\tdplotsetmaincoords{65}{115}
+\resizebox{0.95\linewidth}{!}{%
+\begin{tikzpicture}[tdplot_main_coords, >=stealth, line join=round, line cap=round]
+   \pgfmathsetmacro{\a}{1.05}
+   \pgfmathsetmacro{\H}{4.0}
+   \pgfmathsetmacro{\h}{1.35}
+   \pgfmathsetmacro{\k}{1 - \h/\H}
+   \pgfmathsetmacro{\r}{\a*\k}
+   % Các đỉnh của hình chóp tứ giác đều S.ABCD (D ở góc khuất phía sau)
+   \coordinate (A) at ( \a, -\a, 0);
+   \coordinate (B) at ( \a,  \a, 0);
+   \coordinate (C) at (-\a,  \a, 0);
+   \coordinate (D) at (-\a, -\a, 0);
+   \coordinate (S) at (0, 0, \H);
+   \coordinate (O) at (0, 0, 0);
+   % Thiết diện hình vuông A'B'C'D' tại mặt phẳng đáy trên khối trụ
+   \coordinate (A') at ( \k*\a, -\k*\a, \h);
+   \coordinate (B') at ( \k*\a,  \k*\a, \h);
+   \coordinate (C') at (-\k*\a,  \k*\a, \h);
+   \coordinate (D') at (-\k*\a, -\k*\a, \h);
+   % Hai điểm tiếp xúc đường sinh biên của khối trụ (góc azimuth phi = 115 và -65)
+   \coordinate (L0) at ({\r*cos(-65)}, {\r*sin(-65)}, 0);
+   \coordinate (L1) at ({\r*cos(-65)}, {\r*sin(-65)}, \h);
+   \coordinate (R0) at ({\r*cos(115)}, {\r*sin(115)}, 0);
+   \coordinate (R1) at ({\r*cos(115)}, {\r*sin(115)}, \h);
+   % Tô bóng mờ thân và đáy trên của khối trụ
+   \fill[accent!10]
+      (L1) -- (L0)
+      plot[variable=\t, domain=-65:115, samples=40, smooth] ({\r*cos(\t)}, {\r*sin(\t)}, 0)
+      -- (R1)
+      plot[variable=\t, domain=115:-65, samples=40, smooth] ({\r*cos(\t)}, {\r*sin(\t)}, \h)
+      -- cycle;
+   \fill[accent!16]
+      plot[variable=\t, domain=0:360, samples=60, smooth] ({\r*cos(\t)}, {\r*sin(\t)}, \h);
+   % Cạnh khuất và đường cao của hình chóp
+   \draw[muted!85, thin, dashed] (D) -- (A) (D) -- (C) (S) -- (D);
+   \draw[muted!70, thin, dashed] (S) -- (O);
+   % Thiết diện hình vuông chứa đường tròn đáy trên
+   \draw[muted!80, thin, dashed] (D') -- (A') (D') -- (C');
+   \draw[muted!85, thin] (A') -- (B') -- (C');
+   % Khối trụ: đáy dưới (nửa sau nét đứt, nửa trước nét liền), hai đường sinh biên, đáy trên
+   \draw[accent!75, thin, dashed]
+      plot[variable=\t, domain=115:295, samples=40, smooth] ({\r*cos(\t)}, {\r*sin(\t)}, 0);
+   \draw[accent, thick]
+      plot[variable=\t, domain=-65:115, samples=40, smooth] ({\r*cos(\t)}, {\r*sin(\t)}, 0);
+   \draw[accent, thick] (L0) -- (L1) (R0) -- (R1);
+   \draw[accent, thick]
+      plot[variable=\t, domain=0:360, samples=60, smooth] ({\r*cos(\t)}, {\r*sin(\t)}, \h);
+   % Cạnh nhìn thấy của hình chóp (vẽ sau để nổi rõ phía trước khối trụ)
+   \draw[primary, thick] (A) -- (B) -- (C);
+   \draw[primary, thick] (S) -- (A) (S) -- (B) (S) -- (C);
+   % Đánh dấu các đỉnh
+   \fill[primary] (S) circle (1.2pt) node[above=2pt, black] {$S$};
+   \fill[primary] (A) circle (1.2pt) node[below left=1pt, black] {$A$};
+   \fill[primary] (B) circle (1.2pt) node[below=2pt, black] {$B$};
+   \fill[primary] (C) circle (1.2pt) node[below right=1pt, black] {$C$};
+   \fill[muted]   (D) circle (1.1pt) node[above left=1pt, black] {$D$};
+   \fill[muted]   (O) circle (1.0pt) node[below=1pt, font=\scriptsize, black] {$O$};
+\end{tikzpicture}%
+}
+\end{minipage}
+
+\textbf{Câu 21.} Chọn ngẫu nhiên một tập con $A$ gồm đúng $6$ phần tử của tập hợp $X = \{1; 2; 3; \dots; 18\}$. Biết xác suất để tổng tất cả các phần tử của tập hợp $A$ chia hết cho $6$ là phân số tối giản $\dfrac{p}{q}$ (với $p, q \in \mathbb{N}^*$), hãy tính giá trị của biểu thức $p + q$.
+
+\textbf{Câu 22.} Trên mặt phẳng tọa độ $Oxy$ (đơn vị km), hai nhà máy điện gió tại $A(2;0)$, $B(0;6)$ cần truyền điện đến hai trạm biến áp $C(20;18)$, $D(18;8)$. Kỹ sư thiết kế hệ thống gồm hai trạm trung chuyển $M,N$ (tùy ý) theo sơ đồ:
+\begin{itemize}
+   \item $AM, BM$: tuyến nhánh đơn gom điện từ $A,B$ về $M$;
+   \item $MN$: tuyến trục chính công suất kép từ $M$ đến $N$;
+   \item $NC, ND$: tuyến nhánh đơn cấp điện từ $N$ đến $C,D$.
+\end{itemize}
+Chi phí mỗi km tuyến nhánh đơn là $5$ tỉ đồng, tuyến trục chính là $8$ tỉ đồng. Bỏ qua chi phí hai trạm $M,N$, tìm tổng chi phí thi công nhỏ nhất (tỉ đồng, làm tròn đến hàng đơn vị).
+
+\begin{center}
+\resizebox{0.68\linewidth}{!}{%
+\begin{tikzpicture}[scale=0.31, >=stealth, line join=round, line cap=round]
+   % Hệ trục tọa độ Oxy
+   \draw[muted, thin, ->] (-1.5, 0) -- (22.5, 0) node[right, black] {$x$};
+   \draw[muted, thin, ->] (0, -1.5) -- (0, 20.2) node[above, black] {$y$};
+   \node[below left=1pt, font=\small] at (0, 0) {$O$};
+   % Các điểm A, B, C, D và hai trạm minh họa M, N
+   \coordinate (A) at (2, 0);
+   \coordinate (B) at (0, 6);
+   \coordinate (C) at (20, 18);
+   \coordinate (D) at (18, 8);
+   \coordinate (M) at (6.2, 5.2);
+   \coordinate (N) at (14.2, 10.2);
+   % Các tuyến nhánh đơn (5 tỉ/km)
+   \draw[primary, thick] (A) -- (M) (B) -- (M) (N) -- (D);
+   \draw[primary, thick] (N) -- (C) node[midway, sloped, above=1pt, font=\scriptsize, primary] {$5\text{ tỉ/km}$};
+   % Tuyến trục chính công suất kép (8 tỉ/km)
+   \draw[accent, very thick] (M) -- (N) node[midway, sloped, above=1pt, font=\scriptsize, accent] {$8\text{ tỉ/km}$};
+   % Đánh dấu các điểm
+   \fill[primary] (A) circle (4.5pt) node[below=2pt, font=\small, black] {$A(2; 0)$};
+   \fill[primary] (B) circle (4.5pt) node[left=2pt, font=\small, black] {$B(0; 6)$};
+   \fill[primary] (C) circle (4.5pt) node[above right=1pt, font=\small, black] {$C(20; 18)$};
+   \fill[primary] (D) circle (4.5pt) node[below right=1pt, font=\small, black] {$D(18; 8)$};
+   \fill[accent]  (M) circle (4.8pt) node[below=2pt, font=\small, black] {$M$};
+   \fill[accent]  (N) circle (4.8pt) node[above left=1pt, font=\small, black] {$N$};
+\end{tikzpicture}%
+}
+\end{center}
+
+\begin{center}
+    \textbf{--- HẾT ---}
+\end{center}
+
+\end{document}
